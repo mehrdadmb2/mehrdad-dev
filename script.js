@@ -16,7 +16,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
   const formatNumber = value => new Intl.NumberFormat().format(Number(value || 0));
   const relativeDate = date => {
@@ -268,7 +268,20 @@
   function sortRepos(list,mode){const a=[...list];if(mode==='stars')return a.sort((x,y)=>y.stargazers_count-x.stargazers_count);if(mode==='forks')return a.sort((x,y)=>y.forks_count-x.forks_count);if(mode==='name')return a.sort((x,y)=>x.name.localeCompare(y.name));return a.sort((x,y)=>new Date(y.pushed_at||y.updated_at)-new Date(x.pushed_at||x.updated_at));}
   function repoText(r){return[r.name,r.description,r.language,...(r.topics||[])].filter(Boolean).join(' ').toLowerCase();}
 
-  function createProjectCard(repo){const card=document.createElement('article');card.className='project-card tilt-card reveal';const tags=(repo.topics||[]).slice(0,5).map(t=>`<span>${escapeHTML(t)}</span>`).join('');card.innerHTML=`<div class="project-top"><div class="project-icon"><i class="fas fa-folder-open"></i></div><span class="project-star"><i class="fas fa-star"></i> ${formatNumber(repo.stargazers_count)}</span></div><h3>${escapeHTML(repo.name)}</h3><p>${escapeHTML(repo.description||'No description yet — open the repository for details.')}</p><div class="project-meta"><span><i class="fas fa-code"></i>${escapeHTML(repo.language||'Mixed')}</span><span><i class="fas fa-code-branch"></i>${formatNumber(repo.forks_count)}</span><span><i class="far fa-clock"></i>${relativeDate(repo.pushed_at||repo.updated_at)}</span></div>${tags?`<div class="project-tags">${tags}</div>`:''}<div class="project-actions"><a href="${escapeHTML(repo.html_url)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Source</a>${repo.homepage?`<a href="${escapeHTML(repo.homepage)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Demo</a>`:''}</div>`;bindTilt(card);return card;}
+  function projectVisual(repo){
+    const text=`${repo?.name||''} ${repo?.description||''} ${(repo?.topics||[]).join(' ')}`.toLowerCase();
+    if(/shiraz.?atlas|atlas|map|location|travel/.test(text))return 'atlas';
+    if(/arz|market|currency|price|gold|exchange/.test(text))return 'market';
+    if(/imdb|movie|cinema|film/.test(text))return 'cinema';
+    if(/206|garage|vehicle|car|automotive/.test(text))return 'automotive';
+    if(/smart.?home|iot|esp32|arduino|embedded/.test(text))return 'smart-home';
+    if(/network|ping|dns|vpn|monitor/.test(text))return 'network';
+    if(/cloud|worker|bot|automation|github.?action/.test(text))return 'automation';
+    if(/blender|solidworks|3d|cad|design/.test(text))return 'cube';
+    if(/security|auth|privacy|firewall/.test(text))return 'service-crest';
+    return 'code';
+  }
+  function createProjectCard(repo){const card=document.createElement('article');card.className='project-card tilt-card reveal';const visual=projectVisual(repo);const tags=(repo.topics||[]).slice(0,5).map(t=>`<span>${escapeHTML(t)}</span>`).join('');card.innerHTML=`<div class="project-top"><div class="project-icon"><img src="assets/icons/${visual}.svg" alt="" loading="lazy" decoding="async"></div><span class="project-star"><i class="fas fa-star"></i> ${formatNumber(repo.stargazers_count)}</span></div><h3>${escapeHTML(repo.name)}</h3><p>${escapeHTML(repo.description||'No description yet — open the repository for details.')}</p><div class="project-meta"><span><i class="fas fa-code"></i>${escapeHTML(repo.language||'Mixed')}</span><span><i class="fas fa-code-branch"></i>${formatNumber(repo.forks_count)}</span><span><i class="far fa-clock"></i>${relativeDate(repo.pushed_at||repo.updated_at)}</span></div>${tags?`<div class="project-tags">${tags}</div>`:''}<div class="project-actions"><a href="${escapeHTML(repo.html_url)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Source</a>${repo.homepage?`<a href="${escapeHTML(repo.homepage)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Demo</a>`:''}</div>`;bindTilt(card);return card;}
   function renderProjects(){const container=$('#projects-container'),all=$('#all-projects-container');if(!container)return;const q=($('#project-search')?.value||'').trim().toLowerCase(),mode=$('#project-sort')?.value||'updated',filtered=sortRepos(q?allRepos.filter(r=>repoText(r).includes(q)):allRepos,mode);container.innerHTML='';filtered.slice(0,CONFIG.featuredProjects).forEach(r=>container.appendChild(createProjectCard(r)));if($('#project-summary'))$('#project-summary').textContent=`${Math.min(CONFIG.featuredProjects,filtered.length)} featured · ${filtered.length} matching · ${allRepos.length} total`;if(all){all.innerHTML='';filtered.forEach(r=>all.appendChild(createProjectCard(r)));}}
 
   function pageURL(repo){if(repo.homepage&&/^https:\/\//i.test(repo.homepage))return repo.homepage.replace(/\/$/,'');return repo.name.toLowerCase()===`${CONFIG.githubUser}.github.io`.toLowerCase()?`https://${CONFIG.githubUser}.github.io`:`https://${CONFIG.githubUser}.github.io/${repo.name}`;}
@@ -401,79 +414,120 @@
   }
 
   async function initRoadmap() {
-    const fill = $('#road-fill');
-    const marker = $('#road-car');
-    const percent = $('#progress-percent');
-    const remainingDaysEl = $('#remaining-days');
-    if (!fill || !marker || !percent || !remainingDaysEl) return;
-    const setText = (selector, value) => { const el = $(selector); if (el) el.textContent = String(value); };
+    const root = $('#service-tracker');
+    if (!root) return;
+
+    const setText = (selector, value) => {
+      const element = root.querySelector(selector);
+      if (element) element.textContent = String(value ?? '—');
+    };
+    const fill = root.querySelector('#road-fill');
+    const marker = root.querySelector('#road-car');
+    const percent = root.querySelector('#progress-percent');
+    const progressBar = root.querySelector('#service-progress-bar');
+    const calendarChip = root.querySelector('#service-calendar-chip');
     const startISO = SERVICE_CONFIG.start;
     const originalEndISO = SERVICE_CONFIG.originalEnd;
     const endISO = subtractIsoDays(originalEndISO, SERVICE_CONFIG.reductionDays);
+    const deadline = new Date(`${endISO}T00:00:00+03:30`);
     const start = new Date(`${startISO}T00:00:00+03:30`);
     const originalEnd = new Date(`${originalEndISO}T00:00:00+03:30`);
-    const end = new Date(`${endISO}T00:00:00+03:30`);
-    const totalCalendar = dayDifference(startISO, endISO) + 1;
+    const totalCalendar = Math.max(1, dayDifference(startISO, endISO) + 1);
 
+    // Render core dates immediately; the countdown does not depend on the holiday request.
     setText('#service-start-date', jalaliDisplayFormatter.format(start));
     setText('#service-original-end-date', jalaliDisplayFormatter.format(originalEnd));
-    setText('#service-end-date', jalaliDisplayFormatter.format(end));
-    setText('#service-final-date-inline', jalaliDisplayFormatter.format(end));
+    setText('#service-end-date', jalaliDisplayFormatter.format(deadline));
+    setText('#service-final-date-inline', jalaliDisplayFormatter.format(deadline));
     setText('#service-end-date-gregorian', endISO);
     setText('#service-total-days', persianNumber(totalCalendar));
     setText('#service-deduction-days', persianNumber(SERVICE_CONFIG.reductionDays));
 
     let holidayMap = new Map();
-    let calendarSourceLabel = 'تعطیلات رسمی بارگذاری نشد';
     let calendarLoadFailed = false;
+    let calendarSourceLabel = 'تعطیلات رسمی بارگذاری نشد';
+    let calendarError = '';
+
     try {
-      const response = await fetch(new URL(SERVICE_CONFIG.holidayDataUrl, document.baseURI), { cache: 'no-cache', headers: { Accept: 'application/json' } });
-      if (!response.ok) throw new Error(`Holiday calendar returned ${response.status}`);
+      const response = await fetch(new URL(SERVICE_CONFIG.holidayDataUrl, document.baseURI), {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+        credentials: 'same-origin'
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      if (!Array.isArray(data.items)) throw new Error('Invalid holiday calendar format');
-      holidayMap = new Map(data.items.filter(item => item && /^14\d{2}-\d{2}-\d{2}$/.test(item.date) && item.title).map(item => [item.date, item]));
-      calendarSourceLabel = `تقویم رسمی ${data.coverage.join(' و ')} · ${holidayMap.size} تاریخ تعطیل ثبت‌شده`;
+      if (!data || !Array.isArray(data.items) || !Array.isArray(data.coverage)) {
+        throw new Error('ساختار فایل تقویم معتبر نیست');
+      }
+      if (![1404, 1405].every(year => data.coverage.includes(year))) {
+        throw new Error('پوشش سال‌های موردنیاز ۱۴۰۴ و ۱۴۰۵ در فایل تقویم کامل نیست');
+      }
+      const validItems = data.items.filter(item =>
+        item && typeof item.date === 'string' && /^14\d{2}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(item.date) &&
+        typeof item.title === 'string' && item.title.trim()
+      );
+      holidayMap = new Map(validItems.map(item => [item.date, item]));
+      if (!holidayMap.size) throw new Error('هیچ تاریخ تعطیلی معتبری در فایل پیدا نشد');
+      calendarSourceLabel = `تقویم رسمی ${data.coverage.join(' و ')} · ${holidayMap.size} تاریخ تعطیل`;
     } catch (error) {
       calendarLoadFailed = true;
-      console.warn('Official holiday calendar could not be loaded:', error);
-      recordActivity('The official Persian holiday dataset could not be loaded; the service counter is using Fridays only.', 'warning');
+      calendarError = error?.message || 'دریافت تقویم با خطا روبه‌رو شد';
+      console.warn('Official holiday calendar could not be loaded; Fridays-only fallback is active:', error);
+      recordActivity('تعطیلات رسمی بارگذاری نشد؛ برای جلوگیری از خالی‌ماندن داشبورد، فقط جمعه‌ها از روزهای حضور حذف شدند.', 'warning');
     }
 
     const fullRange = countServiceDays(startISO, endISO, holidayMap);
     renderServiceHolidayList(fullRange.holidayDates);
-    setText('#service-calendar-source', calendarLoadFailed ? 'فهرست تعطیلات رسمی در دسترس نیست؛ شمارنده فقط جمعه‌ها را حذف می‌کند.' : calendarSourceLabel);
-    setText('#service-calendar-meta', calendarLoadFailed ? 'برای محاسبه دقیق روزهای حضور، فایل data/iran-holidays.json باید همراه سایت منتشر شود.' : 'مبنای داده: تقویم رسمی مرکز تقویم مؤسسه ژئوفیزیک دانشگاه تهران؛ مناسبت‌های غیرتعطیل در شمارش روزهای مرخصی لحاظ نمی‌شوند.');
+    setText('#service-calendar-source', calendarLoadFailed
+      ? `خطای بارگذاری تقویم: ${calendarError} · محاسبه موقت با حذف جمعه‌ها انجام می‌شود.`
+      : calendarSourceLabel);
+    setText('#service-calendar-meta', calendarLoadFailed
+      ? 'برای شمارش تعطیلات رسمی، فایل data/iran-holidays.json باید همراه سایت منتشر شود. پس از اصلاح مسیر یا فایل، صفحه را تازه‌سازی کن.'
+      : 'مبنای داده: تقویم رسمی مرکز تقویم مؤسسه ژئوفیزیک دانشگاه تهران؛ مناسبت‌های غیرتعطیل در شمارنده حضور لحاظ نمی‌شوند.');
     setText('#service-duty-total', persianNumber(fullRange.dutyDays));
     setText('#service-holiday-total', persianNumber(fullRange.officialHolidays));
     setText('#service-offday-total', persianNumber(fullRange.daysOff));
+    if (calendarChip) {
+      calendarChip.innerHTML = calendarLoadFailed
+        ? '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i> حالت جایگزین · فقط جمعه‌ها'
+        : '<i class="fas fa-calendar-check" aria-hidden="true"></i> تقویم رسمی ایران · بارگذاری شد';
+      calendarChip.classList.toggle('is-fallback', calendarLoadFailed);
+    }
 
     const update = () => {
       const now = new Date();
       const todayISO = getTehranTodayIso(now);
-      const elapsedCalendar = Math.min(totalCalendar, Math.max(0, dayDifference(startISO, todayISO) + (todayISO >= startISO ? 1 : 0)));
+      const elapsedCalendar = Math.min(totalCalendar, Math.max(0,
+        todayISO < startISO ? 0 : dayDifference(startISO, todayISO) + 1));
       const remainingCalendar = Math.max(0, dayDifference(todayISO, endISO));
-      const remainingMs = Math.max(0, end.getTime() - now.getTime());
-      const elapsedMs = Math.max(0, Math.min(now.getTime(), end.getTime()) - start.getTime());
+      const remainingMs = Math.max(0, deadline.getTime() - now.getTime());
+      const elapsedMs = Math.max(0, Math.min(now.getTime(), deadline.getTime()) - start.getTime());
       const elapsedHours = Math.floor(elapsedMs / 3600000);
       const elapsedMinutes = Math.floor(elapsedMs / 60000);
       const elapsedSeconds = Math.floor(elapsedMs / 1000);
-      const elapsedDutyRange = todayISO >= startISO ? countServiceDays(startISO, todayISO < endISO ? todayISO : endISO, holidayMap) : { dutyDays: 0 };
-      const remainingStartISO = addIsoDays(todayISO, 1);
-      const remainingRange = remainingStartISO <= endISO ? countServiceDays(remainingStartISO, endISO, holidayMap) : { calendarDays: 0, fridays: 0, officialHolidays: 0, overlap: 0, daysOff: 0, dutyDays: 0, holidayDates: [] };
+
+      const completedThroughISO = todayISO < startISO ? null : (todayISO > endISO ? endISO : todayISO);
+      const elapsedDutyRange = completedThroughISO
+        ? countServiceDays(startISO, completedThroughISO, holidayMap)
+        : { dutyDays: 0 };
+      const remainingStartISO = todayISO < startISO ? startISO : addIsoDays(todayISO, 1);
+      const remainingRange = remainingStartISO <= endISO
+        ? countServiceDays(remainingStartISO, endISO, holidayMap)
+        : { calendarDays: 0, fridays: 0, officialHolidays: 0, overlap: 0, daysOff: 0, dutyDays: 0, holidayDates: [] };
       const completedDuty = Math.min(fullRange.dutyDays, elapsedDutyRange.dutyDays || 0);
       const remainingDuty = Math.max(0, fullRange.dutyDays - completedDuty);
-      const progress = fullRange.dutyDays > 0 ? Math.min(100, Math.max(0, completedDuty / fullRange.dutyDays * 100)) : 100;
+      const progress = fullRange.dutyDays > 0
+        ? Math.min(100, Math.max(0, completedDuty / fullRange.dutyDays * 100)) : 100;
       const pct = progress.toFixed(1);
       const remHours = Math.floor((remainingMs % SERVICE_DAY) / 3600000);
       const remMinutes = Math.floor((remainingMs % 3600000) / 60000);
       const remSeconds = Math.floor((remainingMs % 60000) / 1000);
-      const completedDate = todayISO > endISO ? end : new Date(`${todayISO}T12:00:00+03:30`);
+      const completedDate = todayISO < startISO ? start : (todayISO > endISO ? deadline : new Date(`${todayISO}T12:00:00+03:30`));
       const completedCalendar = jalaliDateDifference(start, completedDate);
 
-      fill.style.width = `${pct}%`;
-      marker.style.left = `${pct}%`;
-      percent.textContent = `${new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 }).format(progress)}٪`;
-      const progressBar = $('#service-progress-bar');
+      if (fill) fill.style.width = `${pct}%`;
+      if (marker) marker.style.left = `${pct}%`;
+      if (percent) percent.textContent = `${new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 }).format(progress)}٪`;
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(Math.round(progress)));
 
       setText('#remaining-days', persianNumber(remainingCalendar));
@@ -481,7 +535,9 @@
       setText('#service-rem-hours', persianNumber(remHours).padStart(2, '۰'));
       setText('#service-rem-minutes', persianNumber(remMinutes).padStart(2, '۰'));
       setText('#service-rem-seconds', persianNumber(remSeconds).padStart(2, '۰'));
-      setText('#service-countdown-calendar', remainingMs > 0 ? `${persianNumber(remainingCalendar)} روز تقویمی · ${persianNumber(remainingDuty)} روز حضور تا ترخیص` : 'زمان محاسباتی پایان خدمت فرا رسیده است');
+      setText('#service-countdown-calendar', remainingMs > 0
+        ? `${persianNumber(remainingCalendar)} روز تقویمی · ${persianNumber(remainingDuty)} روز حضور تا ترخیص`
+        : 'زمان محاسباتی پایان خدمت فرا رسیده است');
       setText('#service-elapsed-calendar', `${persianNumber(completedCalendar.years)} سال · ${persianNumber(completedCalendar.months)} ماه · ${persianNumber(completedCalendar.days)} روز`);
       setText('#service-elapsed-days', persianNumber(elapsedCalendar));
       setText('#service-elapsed-days-inline', persianNumber(elapsedCalendar));
@@ -498,16 +554,17 @@
       setText('#service-last-update', tehranDateTimeFormatter.format(now));
 
       const completedService = todayISO >= endISO;
-      const card = $('#service-tracker');
-      card?.classList.toggle('service-completed', completedService);
+      root.classList.toggle('service-completed', completedService);
       setText('#service-summary-status-text', completedService ? 'COMPLETED' : 'LIVE TRACKER');
       setText('#service-live-label', completedService ? 'COMPLETE' : 'LIVE');
       if (completedService) setText('#service-countdown-calendar', 'به تاریخ پایان محاسباتی رسیده‌ایم؛ تاریخ نهایی را با یگان تطبیق بده.');
     };
+
     update();
     window.setInterval(() => { if (!document.hidden) update(); }, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
   }
+
   function initMaps(){const d=$('#journey-details');if(!d)return;let loaded=false;d.addEventListener('toggle',async()=>{if(!d.open||loaded)return;loaded=true;try{if(!window.L){const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}const locations=[['map-school',29.623503,52.475145,'Tohidi High School'],['map-uni',29.625778,52.493417,'Zand Institute'],['map-service',29.62875,51.64139,'Service Location']];locations.forEach(([id,lat,lng,label])=>{const el=$(`#${id}`);if(!el||el.dataset.ready)return;const map=L.map(el).setView([lat,lng],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);L.marker([lat,lng]).addTo(map).bindPopup(label);el.dataset.ready='1';setTimeout(()=>map.invalidateSize(),150);});}catch(_){toast('Map module could not be loaded.','error');}});}
   function initHaiku(){const jp=$('#haiku-jp'),en=$('#haiku-en'),a=$('#haiku-author');if(!jp||!en||!a)return;const hs=[{jp:'古池や\n蛙飛びこむ\n水の音',en:'Old pond —\na frog jumps in,\nsound of water.',a:'Matsuo Bashō'},{jp:'蛍の火や\n吹き消す風の\n恋しき',en:"Firefly's light —\nthe wind that blows it out\nis dear to me.",a:'Kobayashi Issa'},{jp:'我死なば\n筆を捨てよと\n蝉の声',en:'When I die,\nthrow away my brush —\nthe cicada’s cry.',a:'Miyamoto Musashi'},{jp:'荒海や\n佐渡によこたふ\n天の川',en:'Rough sea —\nstretching out towards Sado,\nthe Milky Way.',a:'Matsuo Bashō'}];let i=0;const show=()=>{jp.innerHTML=escapeHTML(hs[i].jp).replace(/\n/g,'<br>');en.textContent=hs[i].en;a.textContent=`— ${hs[i].a}`};show();if(!reducedMotion())setInterval(()=>{i=(i+1)%hs.length;show();},8000);}
   function initCopy(){ $$('[data-copy-target]').forEach(b=>b.addEventListener('click',async()=>{const t=$(`#${b.dataset.copyTarget}`);if(!t)return;try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(t.textContent.trim());else{const x=document.createElement('textarea');x.value=t.textContent.trim();document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();}const old=b.innerHTML;b.innerHTML='<i class="fas fa-check"></i> Copied';b.classList.add('copied');toast('Wallet address copied.','success');setTimeout(()=>{b.innerHTML=old;b.classList.remove('copied');},1800);}catch(_){toast('Copy failed. Please copy manually.','error');}})); $('#copy-profile')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Mehrdad Behrouzi — Computer Engineer, IoT & Embedded Developer\nhttps://mehrdadmb2.github.io/mehrdad-dev/');toast('Profile link copied.','success');}catch(_){toast('Could not copy profile link.','error');}});}
@@ -517,7 +574,16 @@
 
   async function boot(){
     document.body.classList.add('loading');
-    const safe=(fn)=>{try{fn();}catch(e){console.warn('Optional module error:',e);recordActivity(`${fn.name || 'Optional module'} could not initialize. Other page features will continue running.`, 'error');}};
+    const safe=(fn)=>{
+      const report = error => {
+        console.warn('Optional module error:', error);
+        recordActivity(`${fn.name || 'Optional module'} could not initialize. Other page features will continue running.`, 'error');
+      };
+      try {
+        const result = fn();
+        if (result && typeof result.then === 'function') result.catch(report);
+      } catch (error) { report(error); }
+    };
     safe(initNotificationCenter);safe(initTheme);safe(initMatrixLoader);safe(initGalaxy);safe(initTravelAndBirthday);safe(initNavigation);safe(initScroll);safe(initTyping);safe(initProjectControls);safe(initCommandPalette);safe(initSkills);safe(initRoadmap);safe(initMaps);safe(initHaiku);safe(initCopy);safe(initInteractions);safe(initFooter);
     recordActivity('Portfolio initialized. Core interface modules are ready.', 'success');
     try{await loadGithub();}catch(e){console.warn(e);}

@@ -33,10 +33,10 @@
   <meta name="twitter:image" content="https://mehrdadmb2.github.io/mehrdad-dev/og-image.jpg">
   <meta name="twitter:image:alt" content="Mehrdad Behrouzi portfolio preview">
 
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261214b">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261214b">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261214b">
+  <link rel="manifest" href="site.webmanifest?v=20261214b">
   <link rel="preload" as="image" href="pic/me.png" fetchpriority="high">
 
   <script type="application/ld+json">
@@ -80,7 +80,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Noto+Serif+JP:wght@400;700&family=Orbitron:wght@400;500;600;700;800&family=Share+Tech+Mono&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261214b">
   <link rel="stylesheet" href="live-hub.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
 </head>
@@ -123,7 +123,7 @@
 
   <header>
     <nav class="glass-nav" aria-label="Primary navigation">
-      <a class="logo font-tech" href="#home">Mehrdad</a>
+      <a class="logo font-tech" href="#home" aria-label="Mehrdad Dev home"><img src="assets/brand-mark.png" alt="" width="36" height="36" decoding="async"><span>MEHRDAD<span class="logo-dot">.DEV</span></span></a>
       <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
       <ul id="nav-links">
         <li><a href="#home" class="active">Home</a></li>
@@ -185,6 +185,7 @@
         </div>
 
         <div class="hero-right reveal">
+          <div class="hero-tech-art" aria-hidden="true"><img src="assets/hero-tech.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"><span class="hero-orbit hero-orbit-a"></span><span class="hero-orbit hero-orbit-b"></span></div>
           <div class="glass-card stats-card tilt-card">
             <div class="circle"></div><div class="circle2"></div>
             <div class="status-row"><h2 class="font-tech">System Status</h2><span class="live-chip"><span></span> ONLINE</span></div>
@@ -210,6 +211,12 @@
           <div class="stat-item"><span class="stat-number">IoT</span><span class="stat-label">Embedded & Automation</span></div>
           <div class="stat-item"><span class="stat-number">+NET</span><span class="stat-label">Networking Focus</span></div>
           <div class="stat-item"><span class="stat-number">∞</span><span class="stat-label">Learning Mode</span></div>
+        </div>
+        <div class="about-tech-strip" aria-label="Engineering focus areas">
+          <div><img src="assets/icons/embedded-chip.svg" alt="" loading="lazy"><span>Embedded</span></div>
+          <div><img src="assets/icons/network.svg" alt="" loading="lazy"><span>Networking</span></div>
+          <div><img src="assets/icons/automation.svg" alt="" loading="lazy"><span>Automation</span></div>
+          <div><img src="assets/icons/cube.svg" alt="" loading="lazy"><span>3D / CAD</span></div>
         </div>
       </div>
     </section>
@@ -339,24 +346,24 @@
     <section id="education">
       <h2 class="section-title font-tech">Education &amp; Certificates</h2>
       <div class="education-grid">
-        <article class="edu-card glass-card tilt-card reveal"><i class="fas fa-graduation-cap"></i><h3 class="font-tech">B.Sc. Computer Engineering</h3><span class="edu-place">Zand Institute of Higher Education</span><span class="edu-note">Software &amp; systems foundation</span></article>
-        <article class="edu-card glass-card tilt-card reveal"><i class="fas fa-square-root-alt"></i><h3 class="font-tech">Mathematics &amp; Physics</h3><span class="edu-place">Academic background</span><span class="edu-note">Analytical problem solving</span></article>
-        <article class="edu-card glass-card tilt-card reveal"><i class="fas fa-network-wired"></i><h3 class="font-tech">Network+</h3><span class="edu-place">CompTIA</span><span class="edu-note">Networking fundamentals</span></article>
-        <article class="edu-card glass-card tilt-card reveal"><i class="fas fa-cube"></i><h3 class="font-tech">SolidWorks Design</h3><span class="edu-place">Professional Training</span><span class="edu-note">3D / mechanical modeling</span></article>
-        <article class="edu-card glass-card tilt-card reveal"><i class="fas fa-code"></i><h3 class="font-tech">C++ / C# Programming</h3><span class="edu-place">Advanced Training</span><span class="edu-note">Programming &amp; application development</span></article>
-        <article class="edu-card glass-card tilt-card reveal"><i class="fas fa-house-signal"></i><h3 class="font-tech">Smart Home Automation</h3><span class="edu-place">Applied Training</span><span class="edu-note">Sensors, controllers &amp; dashboards</span></article>
+        <article class="edu-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/code.svg" alt="" loading="lazy"><h3 class="font-tech">B.Sc. Computer Engineering</h3><span class="edu-place">Zand Institute of Higher Education</span><span class="edu-note">Software &amp; systems foundation</span></article>
+        <article class="edu-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/analytics.svg" alt="" loading="lazy"><h3 class="font-tech">Mathematics &amp; Physics</h3><span class="edu-place">Academic background</span><span class="edu-note">Analytical problem solving</span></article>
+        <article class="edu-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/network.svg" alt="" loading="lazy"><h3 class="font-tech">Network+</h3><span class="edu-place">CompTIA</span><span class="edu-note">Networking fundamentals</span></article>
+        <article class="edu-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/cube.svg" alt="" loading="lazy"><h3 class="font-tech">SolidWorks Design</h3><span class="edu-place">Professional Training</span><span class="edu-note">3D / mechanical modeling</span></article>
+        <article class="edu-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/code.svg" alt="" loading="lazy"><h3 class="font-tech">C++ / C# Programming</h3><span class="edu-place">Advanced Training</span><span class="edu-note">Programming &amp; application development</span></article>
+        <article class="edu-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/smart-home.svg" alt="" loading="lazy"><h3 class="font-tech">Smart Home Automation</h3><span class="edu-place">Applied Training</span><span class="edu-note">Sensors, controllers &amp; dashboards</span></article>
       </div>
     </section>
 
     <section id="skills">
-      <h2 class="section-title font-tech">Technical Skills</h2>
+      <div class="skills-section-intro"><div><span class="section-kicker"><span></span> CAPABILITY MATRIX // 006</span><h2 class="section-title font-tech">Technical Skills</h2><p>Hardware, software, networks and connected systems — designed to work together.</p></div><img src="assets/icons/embedded-chip.svg" alt="" loading="lazy"></div>
       <div class="skills-grid">
-        <article class="skill-card glass-card tilt-card reveal"><i class="fas fa-microchip"></i><h3 class="font-tech">Embedded Systems</h3><div class="skill-top"><span>ESP32 / Arduino</span><strong>90%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></article>
-        <article class="skill-card glass-card tilt-card reveal"><i class="fas fa-code"></i><h3 class="font-tech">Programming</h3><div class="skill-top"><span>Python / C++ / C#</span><strong>85%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></article>
-        <article class="skill-card glass-card tilt-card reveal"><i class="fas fa-network-wired"></i><h3 class="font-tech">Networking</h3><div class="skill-top"><span>TCP/IP / DNS / VPN</span><strong>80%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></article>
-        <article class="skill-card glass-card tilt-card reveal"><i class="fas fa-cubes"></i><h3 class="font-tech">3D / CAD</h3><div class="skill-top"><span>SolidWorks / Blender</span><strong>78%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="78%"></div></div></article>
-        <article class="skill-card glass-card tilt-card reveal"><i class="fas fa-house-signal"></i><h3 class="font-tech">Home Automation</h3><div class="skill-top"><span>IoT / Sensors / Dashboards</span><strong>82%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="82%"></div></div></article>
-        <article class="skill-card glass-card tilt-card reveal"><i class="fas fa-cloud"></i><h3 class="font-tech">DevOps &amp; Automation</h3><div class="skill-top"><span>GitHub / Docker / n8n</span><strong>70%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="70%"></div></div></article>
+        <article class="skill-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/embedded-chip.svg" alt="" loading="lazy"><h3 class="font-tech">Embedded Systems</h3><div class="skill-top"><span>ESP32 / Arduino</span><strong>90%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></article>
+        <article class="skill-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/code.svg" alt="" loading="lazy"><h3 class="font-tech">Programming</h3><div class="skill-top"><span>Python / C++ / C#</span><strong>85%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></article>
+        <article class="skill-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/network.svg" alt="" loading="lazy"><h3 class="font-tech">Networking</h3><div class="skill-top"><span>TCP/IP / DNS / VPN</span><strong>80%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></article>
+        <article class="skill-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/cube.svg" alt="" loading="lazy"><h3 class="font-tech">3D / CAD</h3><div class="skill-top"><span>SolidWorks / Blender</span><strong>78%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="78%"></div></div></article>
+        <article class="skill-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/smart-home.svg" alt="" loading="lazy"><h3 class="font-tech">Home Automation</h3><div class="skill-top"><span>IoT / Sensors / Dashboards</span><strong>82%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="82%"></div></div></article>
+        <article class="skill-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/automation.svg" alt="" loading="lazy"><h3 class="font-tech">DevOps &amp; Automation</h3><div class="skill-top"><span>GitHub / Docker / n8n</span><strong>70%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="70%"></div></div></article>
       </div>
     </section>
 
@@ -415,7 +422,7 @@
           <div class="service-dashboard" id="service-tracker" lang="fa" dir="rtl">
             <div class="service-hero-panel">
               <div class="service-hero-copy">
-                <div class="service-eyebrow"><span class="service-eyebrow-dot"></span> PERSONAL SERVICE TRACKER <span class="service-zone">ASIA / TEHRAN</span></div>
+                <div class="service-emblem-row"><img class="service-emblem" src="assets/icons/service-crest.svg" alt="" width="68" height="68" loading="lazy"><div><div class="service-eyebrow"><span class="service-eyebrow-dot"></span> PERSONAL SERVICE TRACKER <span class="service-zone">ASIA / TEHRAN</span></div><span class="service-emblem-caption">MISSION CONTROL · SERVICE LOG</span></div></div>
                 <h3>مسیر خدمت؛ با تاریخ پایان به‌روزشده</h3>
                 <p class="service-hero-description">با اعمال <strong>۱۱۴ روز کسری دقیق (معادل ۳ ماه و ۲۴ روز طبق اطلاعات ثبت‌شده)</strong>، تاریخ پایان محاسباتی از نو محاسبه شده است.</p>
                 <div class="service-final-date-card">
@@ -452,7 +459,7 @@
             <section class="service-duty-panel" aria-labelledby="service-duty-heading">
               <div class="service-duty-heading-row">
                 <div><span class="service-section-kicker">DUTY-DAY CALCULATOR</span><h4 id="service-duty-heading">روزهایی که واقعاً باید در یگان حاضر شوی</h4></div>
-                <span class="service-calendar-chip"><i class="fas fa-calendar-check"></i> تقویم رسمی ایران</span>
+                <span class="service-calendar-chip" id="service-calendar-chip"><i class="fas fa-calendar-check"></i> تقویم رسمی ایران · در حال بررسی</span>
               </div>
               <div class="service-duty-grid">
                 <article class="service-duty-card service-duty-primary"><span>روزهای حضور باقی‌مانده</span><strong id="service-duty-remaining">--</strong><small>تا تاریخ پایان محاسباتی</small></article>
@@ -1734,7 +1741,7 @@
 <!-- END GITHUB PAGE INSIGHTS VISITOR STATISTICS -->
   
   <footer class="glass-footer">
-    <div class="footer-top"><div><p class="font-tech footer-brand">MEHRDAD.DEV</p><p class="footer-copy">Built with curiosity, caffeine &amp; code.</p></div><a href="#home" class="footer-top-btn magnetic">Back to top <i class="fas fa-arrow-up"></i></a></div>
+    <div class="footer-top"><div><p class="font-tech footer-brand"><img src="assets/brand-mark.png" alt="" width="30" height="30" loading="lazy"> MEHRDAD.DEV</p><p class="footer-copy">Built with curiosity, caffeine &amp; code.</p></div><a href="#home" class="footer-top-btn magnetic">Back to top <i class="fas fa-arrow-up"></i></a></div>
     <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#live-hub">Live Hub</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#websites">Websites</a><a href="#extras">More</a><a href="#donate">Donate</a><a href="#contact">Contact</a></div>
     <p class="copyright">© <span id="current-year"></span> Mehrdad Behrouzi. All systems nominal.</p>
   </footer>
@@ -1754,7 +1761,7 @@
   <!-- Optional visual particle engine; script.js safely degrades if unavailable -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <!-- Leaflet is loaded only when the Journey map section is opened -->
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=20261214b"></script>
   <script defer src="live-hub.js"></script>
 </body>
 </html>

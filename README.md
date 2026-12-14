@@ -158,22 +158,3 @@ The browser first tries the live public sources and falls back to snapshots in `
 - `data/` — public, read-only fallback snapshots.
 
 **Privacy note:** only the public sensor status file is consumed. Do not add Wi-Fi credentials, API keys, private tokens, internal LAN addresses or device-control endpoints to these snapshots.
-
-
-## 🧭 Service tracker & Iranian calendar
-
-The service dashboard now keeps calendar countdowns separate from actual attendance days. The reduction is applied as **exactly 114 days** to the previously recorded end date. Fridays and official holidays are then excluded from the attendance-day counter (overlapping Friday/holiday dates count once).
-
-- `data/iran-holidays.json` — official holidays for 1404 and 1405, based on the University of Tehran Calendar Center day tables.
-- `SERVICE-TRACKER.fa.md` — calculation assumptions, date conversion and limitations.
-- The dashboard displays remaining attendance days, remaining Fridays, remaining official holidays and the full holiday list in the service interval.
-
-## 🔎 SEO & social preview
-
-- `og-image.jpg` — custom 1200×630 Open Graph / Twitter preview artwork.
-- `robots.txt` and `sitemap.xml` — crawler discovery.
-- `site.webmanifest` and icon files — home-screen / browser identity.
-- JSON-LD `Person`, `WebSite` and `ProfilePage` structured data, canonical URL, Open Graph and Twitter Card metadata.
-- `.github/workflows/validate-site.yml` — syntax, holiday-data, 114-day calculation and SEO-asset checks on pushes and pull requests.
-
-See [`SEO-SHARING.fa.md`](SEO-SHARING.fa.md) and [`SERVICE-TRACKER.fa.md`](SERVICE-TRACKER.fa.md) for details.

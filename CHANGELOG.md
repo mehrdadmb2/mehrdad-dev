@@ -26,3 +26,12 @@
 - Added Open Graph and Twitter large-image metadata, a custom 1200×630 social preview, canonical URL, JSON-LD, robots.txt, sitemap.xml, web manifest and icons.
 - Refined the visual palette and added a responsive duty-day dashboard while retaining the rest of the portfolio and Live Hub.
 - Added a GitHub Actions quality workflow for JavaScript, calendar JSON, exact deduction and SEO metadata validation.
+
+
+## 2026-12-14 — Service tracker recovery and visual system
+
+- Fixed the service tracker initialization guard: the calculator no longer exits because the legacy `#remaining-days` node is absent.
+- Service dates render before the holiday JSON is requested; the dashboard remains usable if the calendar fetch fails.
+- Added validated holiday data loading, an explicit fallback status and corrected pre-start remaining-duty-day boundaries.
+- Added a locally optimized hero artwork, a refreshed social preview, an optimized brand mark and custom local SVG illustrations for skills, education, project categories and the service tracker.
+- Added restrained CSS motion with full `prefers-reduced-motion` handling.
