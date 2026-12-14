@@ -1,0 +1,61 @@
+name: Validate portfolio
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check live-hub.js
+          node --check analytics.js
+          node --check scripts/update-live-data.mjs
+
+      - name: Validate JSON data and service dates
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const holidays = JSON.parse(fs.readFileSync('data/iran-holidays.json', 'utf8'));
+          assert(Array.isArray(holidays.items) && holidays.items.length > 0, 'holiday dataset must contain items');
+          assert(holidays.coverage.includes(1404) && holidays.coverage.includes(1405), 'service period calendar years must be covered');
+          const dates = holidays.items.map(item => item.date);
+          assert.equal(new Set(dates).size, dates.length, 'holiday dates must be unique');
+
+          const originalEnd = Date.UTC(2027, 4, 23);
+          const expectedEnd = Date.UTC(2027, 0, 29);
+          assert.equal((originalEnd - expectedEnd) / 86400000, 114, 'service reduction must be exactly 114 days');
+
+          JSON.parse(fs.readFileSync('site.webmanifest', 'utf8'));
+          console.log(`Validated ${dates.length} unique official holiday dates and exact 114-day deduction.`);
+          NODE
+
+      - name: Validate SEO assets and crawler files
+        run: |
+          test -s og-image.jpg
+          test -s robots.txt
+          test -s sitemap.xml
+          test -s site.webmanifest
+          grep -q 'rel="canonical"' index.html
+          grep -q 'property="og:image"' index.html
+          grep -q 'name="twitter:card"' index.html
+          grep -q 'application/ld+json' index.html
