@@ -31,27 +31,26 @@ jobs:
 
       - name: Validate JSON data and service dates
         run: |
+          node scripts/test-service-tracker.mjs
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
-
           const holidays = JSON.parse(fs.readFileSync('data/iran-holidays.json', 'utf8'));
           assert(Array.isArray(holidays.items) && holidays.items.length > 0, 'holiday dataset must contain items');
-          assert(holidays.coverage.includes(1404) && holidays.coverage.includes(1405), 'service period calendar years must be covered');
-          const dates = holidays.items.map(item => item.date);
-          assert.equal(new Set(dates).size, dates.length, 'holiday dates must be unique');
-
-          const originalEnd = Date.UTC(2027, 4, 23);
-          const expectedEnd = Date.UTC(2027, 0, 29);
-          assert.equal((originalEnd - expectedEnd) / 86400000, 114, 'service reduction must be exactly 114 days');
-
           JSON.parse(fs.readFileSync('site.webmanifest', 'utf8'));
-          console.log(`Validated ${dates.length} unique official holiday dates and exact 114-day deduction.`);
+          console.log(`Validated ${holidays.items.length} official holiday records and web manifest.`);
           NODE
 
       - name: Validate SEO assets and crawler files
         run: |
           test -s og-image.jpg
+          test -s assets/hero-tech.webp
+          test -s assets/brand-mark.png
+          test -s icon-192.png
+          test -s icon-512.png
+          test -s apple-touch-icon.png
+          test -s favicon-32.png
+          for icon in assets/icons/*.svg; do test -s "$icon"; done
           test -s robots.txt
           test -s sitemap.xml
           test -s site.webmanifest
