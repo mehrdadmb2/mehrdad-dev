@@ -16,3 +16,13 @@
 - Added Tehran-time counters for elapsed calendar duration, days, hours, minutes, seconds, and remaining time.
 - Added an in-page activity center, persisted local event log, accessible toast notifications, and online/offline status feedback.
 - Preserved existing portfolio modules, Live Hub data integrations, analytics, and media assets.
+
+
+## 2026-12-14 — Service calendar, portfolio SEO and social preview
+- Corrected the service reduction to exactly 114 calendar days from the original end date; the computed date is 1405/11/09 (2027-01-29).
+- Added complete official public-holiday date lists for Persian years 1404 and 1405, sourced from the University of Tehran Calendar Center calendar tables.
+- Added a live attendance-day counter that excludes Fridays and official holidays, deduplicates overlaps, and shows completed/remaining duty days separately from calendar countdowns.
+- Added the in-page list of official holidays inside the recorded service interval.
+- Added Open Graph and Twitter large-image metadata, a custom 1200×630 social preview, canonical URL, JSON-LD, robots.txt, sitemap.xml, web manifest and icons.
+- Refined the visual palette and added a responsive duty-day dashboard while retaining the rest of the portfolio and Live Hub.
+- Added a GitHub Actions quality workflow for JavaScript, calendar JSON, exact deduction and SEO metadata validation.

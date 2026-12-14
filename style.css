@@ -140,3 +140,70 @@ section{max-width:1300px;margin:0 auto;padding:4.2rem 4% 0}#home{min-height:100v
 @media(max-width:900px){.service-hero-panel{grid-template-columns:1fr}.service-countdown-card{max-width:none}.service-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-details-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.military-summary{align-items:flex-start}.military-summary-status{margin-right:auto}.service-dashboard{padding:0 10px 13px;gap:10px}.service-hero-panel{padding:16px;gap:13px;border-radius:17px}.service-hero-copy h3{font-size:19px}.service-hero-description{font-size:10px}.service-final-date-card{margin-top:13px}.service-countdown-card{padding:12px}.service-countdown-grid{gap:5px;margin-top:12px}.service-countdown-unit{padding:10px 2px 8px}.service-countdown-unit strong{font-size:18px}.service-countdown-unit span{font-size:8px}.service-progress-panel,.service-detail-card{padding:13px;border-radius:15px}.service-metrics-grid{gap:7px}.service-metric-card{padding:11px;gap:4px}.service-metric-card>strong{font-size:17px}.service-metric-calendar>strong{font-size:13px}.service-metric-label{font-size:9px}.service-progress-caption{font-size:9px}.notification-center{right:-92px;left:auto;width:min(360px,calc(100vw - 24px))}#toast-container{left:12px;bottom:12px;width:min(360px,calc(100vw - 24px))}}
 @media(prefers-reduced-motion:reduce){.service-status-dot,.service-eyebrow-dot{animation:none}.service-progress-fill,.service-progress-marker,.service-metric-card,.toast{transition:none}.toast-progress{animation:none;display:none}}
+
+
+/* ================================================================
+   2026 visual refinement — cleaner contrast, calmer motion, richer
+   blue/green accents and a dedicated duty-day dashboard.
+   ================================================================ */
+:root{
+  --cyan:#38bdf8;
+  --violet:#34d399;
+  --pink:#fb923c;
+  --green:#22c55e;
+  --grad:linear-gradient(118deg,#38bdf8 0%,#22c55e 72%,#fb923c 135%);
+}
+::selection{background:rgba(56,189,248,.28);color:#fff}
+html{scroll-padding-top:94px;scroll-behavior:smooth}
+body{background-image:radial-gradient(ellipse at 13% 8%,rgba(14,165,233,.105),transparent 31%),radial-gradient(ellipse at 88% 28%,rgba(34,197,94,.075),transparent 32%),radial-gradient(ellipse at 55% 92%,rgba(249,115,22,.035),transparent 30%)}
+:focus-visible{outline:2px solid rgba(56,189,248,.9);outline-offset:3px}
+.glass-nav{border-color:rgba(125,211,252,.16);background:rgba(5,13,26,.78);box-shadow:0 12px 40px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)}
+.logo{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-badge{border-color:rgba(56,189,248,.2);background:linear-gradient(110deg,rgba(56,189,248,.09),rgba(34,197,94,.07))}
+.hero-left h1 span{background:linear-gradient(105deg,#e7f8ff 4%,#7dd3fc 42%,#86efac 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-title{letter-spacing:-.025em}
+.glass-card,.project-card,.website-card,.donate-card,.contact-card{border-color:rgba(148,190,220,.13);box-shadow:0 16px 45px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035)}
+.glass-card:hover,.project-card:hover,.website-card:hover,.donate-card:hover,.contact-card:hover{border-color:rgba(56,189,248,.28)}
+.btn,.btn2{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.btn{background:linear-gradient(115deg,#0284c7,#059669 80%);box-shadow:0 10px 26px rgba(2,132,199,.18)}
+.btn:hover{box-shadow:0 14px 30px rgba(34,197,94,.2);transform:translateY(-2px)}
+.btn2:hover{border-color:rgba(56,189,248,.5);box-shadow:0 10px 26px rgba(56,189,248,.08)}
+.service-duty-panel{margin-top:14px;padding:18px;border:1px solid rgba(56,189,248,.19);border-radius:20px;background:linear-gradient(145deg,rgba(8,23,42,.82),rgba(8,25,27,.72));box-shadow:inset 0 1px rgba(255,255,255,.045),0 14px 34px rgba(0,0,0,.13)}
+.service-duty-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.service-duty-heading-row h4{margin:4px 0 0;color:#f2f8ff;font:700 15px 'Vazirmatn',sans-serif}
+.service-calendar-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(52,211,153,.2);border-radius:999px;background:rgba(16,185,129,.07);color:#a7f3d0;font-size:9px;white-space:nowrap}
+.service-duty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.service-duty-card{display:grid;align-content:start;gap:6px;min-height:105px;padding:13px;border:1px solid rgba(148,190,220,.12);border-radius:15px;background:rgba(255,255,255,.035)}
+.service-duty-card span{color:rgba(226,240,252,.7);font-size:10px;line-height:1.55}
+.service-duty-card strong{color:#f8fafc;font:800 25px 'Inter','Vazirmatn',sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.service-duty-card small{color:rgba(148,163,184,.72);font-size:9px;line-height:1.5}
+.service-duty-primary{border-color:rgba(52,211,153,.32);background:linear-gradient(140deg,rgba(16,185,129,.14),rgba(56,189,248,.09))}
+.service-duty-primary strong{font-size:35px;color:#a7f3d0;text-shadow:0 0 24px rgba(52,211,153,.19)}
+.service-duty-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:rgba(203,220,238,.68);font-size:10px;line-height:1.8}
+.service-duty-foot i{color:#67e8f9;margin-left:4px}
+.service-duty-foot b{color:#f8fafc;font-variant-numeric:tabular-nums}
+.service-holiday-details{margin-top:13px;border-top:1px solid rgba(148,190,220,.11);padding-top:11px}
+.service-holiday-details>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:#dbeafe;font-size:10px;font-weight:700}
+.service-holiday-details>summary::-webkit-details-marker{display:none}
+.service-holiday-details>summary i{color:#67e8f9}
+.service-holiday-list{max-height:310px;overflow:auto;margin-top:10px;border:1px solid rgba(148,190,220,.1);border-radius:12px;background:rgba(0,0,0,.12)}
+.service-holiday-items{list-style:none;margin:0;padding:4px 12px}
+.service-holiday-items li{display:grid;grid-template-columns:minmax(112px,155px) minmax(0,1fr);align-items:start;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(148,190,220,.09);font-size:10px;line-height:1.7}
+.service-holiday-items li:last-child{border-bottom:0}
+.service-holiday-items time{color:#7dd3fc;font-weight:700;white-space:nowrap}
+.service-holiday-items span{color:rgba(226,240,252,.76)}
+.service-calendar-meta,.service-calendar-empty{margin:8px 2px 0;color:rgba(148,163,184,.65);font-size:9px;line-height:1.8}
+.service-calculation-note{border-color:rgba(56,189,248,.15);background:rgba(56,189,248,.045)}
+.service-calculation-note strong{color:#a7f3d0}
+@media(max-width:900px){.service-duty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .service-duty-panel{padding:13px;border-radius:16px}
+  .service-duty-heading-row{align-items:flex-start;flex-direction:column}
+  .service-duty-heading-row h4{font-size:13px}
+  .service-duty-card{min-height:94px;padding:10px}
+  .service-duty-card strong{font-size:21px}
+  .service-duty-primary strong{font-size:30px}
+  .service-duty-foot{display:grid;gap:5px}
+  .service-holiday-items li{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn2{transition:none}}

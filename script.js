@@ -294,108 +294,215 @@
   function initInteractions(){ $$('.tilt-card,.glass-card,.skill-card,.edu-card,.donate-card,.contact-card').forEach(bindTilt);const cursor=$('#cursor');if(cursor&&matchMedia('(hover:hover)').matches&&!reducedMotion()){document.addEventListener('pointermove',e=>{cursor.style.left=`${e.clientX}px`;cursor.style.top=`${e.clientY}px`;cursor.style.opacity='1';});document.addEventListener('pointerover',e=>cursor.classList.toggle('hover',!!e.target.closest('a,button,.glass-card,.travel-float,.birthday-star-floating')));}else cursor?.remove();}
   function initSkills(){const bars=$$('.skill-fill'),run=b=>b.style.width=b.dataset.width||'0%';if(!('IntersectionObserver'in window)){bars.forEach(run);return;}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target);}}),{threshold:.25});bars.forEach(b=>io.observe(b));}
   const SERVICE_CONFIG = Object.freeze({
-    start: '2025-08-23T00:00:00+03:30',
-    originalEnd: '2027-05-23T00:00:00+03:30',
-    end: '2027-01-28T00:00:00+03:30',
-    endGregorian: '2027-01-28',
-    reductionMonths: 3,
-    reductionDays: 24,
-    timezone: 'Asia/Tehran'
+    start: '2025-08-23',
+    originalEnd: '2027-05-23',
+    reductionDays: 114,
+    timezone: 'Asia/Tehran',
+    holidayDataUrl: 'data/iran-holidays.json'
   });
   const SERVICE_DAY = 86400000;
   const jalaliPartsFormatter = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: SERVICE_CONFIG.timezone });
   const jalaliDisplayFormatter = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: SERVICE_CONFIG.timezone });
   const tehranDateTimeFormatter = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: SERVICE_CONFIG.timezone });
+  const tehranDateFormatter = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: SERVICE_CONFIG.timezone });
   const persianNumber = value => new Intl.NumberFormat('fa-IR').format(Math.max(0, Math.floor(Number(value) || 0)));
+  const jalaliMonthNames = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+
+  function isoParts(iso) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!match) throw new Error(`Invalid ISO date: ${iso}`);
+    return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
+  }
+  function isoToUtcDay(iso) {
+    const p = isoParts(iso);
+    return Date.UTC(p.year, p.month - 1, p.day, 12, 0, 0);
+  }
+  function utcDayToIso(value) { return new Date(value).toISOString().slice(0, 10); }
+  function addIsoDays(iso, amount) { return utcDayToIso(isoToUtcDay(iso) + Number(amount) * SERVICE_DAY); }
+  function dayDifference(fromIso, toIso) { return Math.round((isoToUtcDay(toIso) - isoToUtcDay(fromIso)) / SERVICE_DAY); }
+  function subtractIsoDays(iso, amount) { return addIsoDays(iso, -Math.abs(Number(amount) || 0)); }
   function getJalaliParts(date) {
     const parts = jalaliPartsFormatter.formatToParts(date);
     const get = type => Number(parts.find(part => part.type === type)?.value || 0);
     return { year: get('year'), month: get('month'), day: get('day') };
   }
-  function getJalaliMonthLength(year, month) {
-    if (month <= 6) return 31;
-    if (month <= 11) return 30;
-    const anchor = Date.UTC(year + 622, 2, 20, 12);
-    for (let offset = -4; offset <= 4; offset++) {
-      const candidate = new Date(anchor + offset * SERVICE_DAY);
-      const parts = getJalaliParts(candidate);
-      if (parts.year === year + 1 && parts.month === 1 && parts.day === 1) {
-        return getJalaliParts(new Date(candidate.getTime() - SERVICE_DAY)).day;
-      }
-    }
-    return 29;
+  function getJalaliKey(date) {
+    const p = getJalaliParts(date);
+    return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
+  }
+  function jalaliLabel(key) {
+    const p = isoParts(key);
+    return `${persianNumber(p.day)} ${jalaliMonthNames[p.month - 1]} ${persianNumber(p.year)}`;
+  }
+  function getTehranTodayIso(now = new Date()) {
+    const parts = tehranDateFormatter.formatToParts(now);
+    const get = type => parts.find(part => part.type === type)?.value || '00';
+    return `${get('year')}-${get('month')}-${get('day')}`;
   }
   function jalaliDateDifference(fromDate, toDate) {
     const from = getJalaliParts(fromDate);
     const to = getJalaliParts(toDate);
     let months = (to.year - from.year) * 12 + (to.month - from.month);
     let days = to.day - from.day;
-    if (days < 0) { months -= 1; days += getJalaliMonthLength(from.year, from.month); }
-    if (months < 0) return { years: 0, months: 0, days: 0 };
+    if (days < 0) {
+      months -= 1;
+      const firstDayOfTargetMonth = new Date(toDate.getTime() - (to.day - 1) * SERVICE_DAY);
+      const previousMonthLastDay = new Date(firstDayOfTargetMonth.getTime() - SERVICE_DAY);
+      days += getJalaliParts(previousMonthLastDay).day;
+    }
+    if (months < 0) return { years: 0, months: 0, totalMonths: 0, days: 0 };
     return { years: Math.floor(months / 12), months: months % 12, totalMonths: months, days: Math.max(0, days) };
   }
-  function initRoadmap() {
+  function countServiceDays(fromIso, toIso, holidayMap) {
+    if (dayDifference(fromIso, toIso) < 0) return { calendarDays: 0, fridays: 0, officialHolidays: 0, overlap: 0, daysOff: 0, dutyDays: 0, holidayDates: [] };
+    let calendarDays = 0, fridays = 0, officialHolidays = 0, overlap = 0, dutyDays = 0;
+    const holidayDates = [];
+    for (let stamp = isoToUtcDay(fromIso), last = isoToUtcDay(toIso); stamp <= last; stamp += SERVICE_DAY) {
+      const date = new Date(stamp);
+      const isFriday = date.getUTCDay() === 5;
+      const key = getJalaliKey(date);
+      const holiday = holidayMap.get(key);
+      const isHoliday = Boolean(holiday);
+      calendarDays += 1;
+      if (isFriday) fridays += 1;
+      if (isHoliday) {
+        officialHolidays += 1;
+        holidayDates.push({ date: key, title: holiday.title, category: holiday.category || 'official' });
+      }
+      if (isFriday && isHoliday) overlap += 1;
+      if (!isFriday && !isHoliday) dutyDays += 1;
+    }
+    return { calendarDays, fridays, officialHolidays, overlap, daysOff: fridays + officialHolidays - overlap, dutyDays, holidayDates };
+  }
+  function renderServiceHolidayList(items) {
+    const container = $('#service-holiday-list');
+    if (!container) return;
+    container.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement('p');
+      empty.className = 'service-calendar-empty';
+      empty.textContent = 'در این بازه تعطیلی رسمی ثبت نشده است.';
+      container.appendChild(empty);
+      return;
+    }
+    const list = document.createElement('ul');
+    list.className = 'service-holiday-items';
+    items.forEach(item => {
+      const row = document.createElement('li');
+      const date = document.createElement('time');
+      date.dateTime = item.date;
+      date.textContent = jalaliLabel(item.date);
+      const title = document.createElement('span');
+      title.textContent = item.title;
+      row.append(date, title);
+      list.appendChild(row);
+    });
+    container.appendChild(list);
+  }
+
+  async function initRoadmap() {
     const fill = $('#road-fill');
     const marker = $('#road-car');
     const percent = $('#progress-percent');
     const remainingDaysEl = $('#remaining-days');
     if (!fill || !marker || !percent || !remainingDaysEl) return;
-    const start = new Date(SERVICE_CONFIG.start);
-    const originalEnd = new Date(SERVICE_CONFIG.originalEnd);
-    const end = new Date(SERVICE_CONFIG.end);
-    const totalMs = end.getTime() - start.getTime();
-    const totalDays = Math.round(totalMs / SERVICE_DAY) + 1; // Inclusive service-day count, matching military day numbering.
-    const totalHours = Math.round(totalMs / 3600000);
     const setText = (selector, value) => { const el = $(selector); if (el) el.textContent = String(value); };
+    const startISO = SERVICE_CONFIG.start;
+    const originalEndISO = SERVICE_CONFIG.originalEnd;
+    const endISO = subtractIsoDays(originalEndISO, SERVICE_CONFIG.reductionDays);
+    const start = new Date(`${startISO}T00:00:00+03:30`);
+    const originalEnd = new Date(`${originalEndISO}T00:00:00+03:30`);
+    const end = new Date(`${endISO}T00:00:00+03:30`);
+    const totalCalendar = dayDifference(startISO, endISO) + 1;
+
     setText('#service-start-date', jalaliDisplayFormatter.format(start));
     setText('#service-original-end-date', jalaliDisplayFormatter.format(originalEnd));
     setText('#service-end-date', jalaliDisplayFormatter.format(end));
     setText('#service-final-date-inline', jalaliDisplayFormatter.format(end));
-    setText('#service-end-date-gregorian', SERVICE_CONFIG.endGregorian);
-    setText('#service-total-days', persianNumber(totalDays));
+    setText('#service-end-date-gregorian', endISO);
+    setText('#service-total-days', persianNumber(totalCalendar));
+    setText('#service-deduction-days', persianNumber(SERVICE_CONFIG.reductionDays));
+
+    let holidayMap = new Map();
+    let calendarSourceLabel = 'تعطیلات رسمی بارگذاری نشد';
+    let calendarLoadFailed = false;
+    try {
+      const response = await fetch(new URL(SERVICE_CONFIG.holidayDataUrl, document.baseURI), { cache: 'no-cache', headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`Holiday calendar returned ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data.items)) throw new Error('Invalid holiday calendar format');
+      holidayMap = new Map(data.items.filter(item => item && /^14\d{2}-\d{2}-\d{2}$/.test(item.date) && item.title).map(item => [item.date, item]));
+      calendarSourceLabel = `تقویم رسمی ${data.coverage.join(' و ')} · ${holidayMap.size} تاریخ تعطیل ثبت‌شده`;
+    } catch (error) {
+      calendarLoadFailed = true;
+      console.warn('Official holiday calendar could not be loaded:', error);
+      recordActivity('The official Persian holiday dataset could not be loaded; the service counter is using Fridays only.', 'warning');
+    }
+
+    const fullRange = countServiceDays(startISO, endISO, holidayMap);
+    renderServiceHolidayList(fullRange.holidayDates);
+    setText('#service-calendar-source', calendarLoadFailed ? 'فهرست تعطیلات رسمی در دسترس نیست؛ شمارنده فقط جمعه‌ها را حذف می‌کند.' : calendarSourceLabel);
+    setText('#service-calendar-meta', calendarLoadFailed ? 'برای محاسبه دقیق روزهای حضور، فایل data/iran-holidays.json باید همراه سایت منتشر شود.' : 'مبنای داده: تقویم رسمی مرکز تقویم مؤسسه ژئوفیزیک دانشگاه تهران؛ مناسبت‌های غیرتعطیل در شمارش روزهای مرخصی لحاظ نمی‌شوند.');
+    setText('#service-duty-total', persianNumber(fullRange.dutyDays));
+    setText('#service-holiday-total', persianNumber(fullRange.officialHolidays));
+    setText('#service-offday-total', persianNumber(fullRange.daysOff));
+
     const update = () => {
       const now = new Date();
-      const elapsedMs = Math.max(0, now.getTime() - start.getTime());
+      const todayISO = getTehranTodayIso(now);
+      const elapsedCalendar = Math.min(totalCalendar, Math.max(0, dayDifference(startISO, todayISO) + (todayISO >= startISO ? 1 : 0)));
+      const remainingCalendar = Math.max(0, dayDifference(todayISO, endISO));
       const remainingMs = Math.max(0, end.getTime() - now.getTime());
-      const elapsedDays = Math.min(totalDays, Math.floor(elapsedMs / SERVICE_DAY) + (now >= start ? 1 : 0));
+      const elapsedMs = Math.max(0, Math.min(now.getTime(), end.getTime()) - start.getTime());
       const elapsedHours = Math.floor(elapsedMs / 3600000);
       const elapsedMinutes = Math.floor(elapsedMs / 60000);
       const elapsedSeconds = Math.floor(elapsedMs / 1000);
-      const progress = totalMs > 0 ? Math.min(100, Math.max(0, elapsedMs / totalMs * 100)) : 100;
-      const remainingWholeDays = Math.floor(remainingMs / SERVICE_DAY);
+      const elapsedDutyRange = todayISO >= startISO ? countServiceDays(startISO, todayISO < endISO ? todayISO : endISO, holidayMap) : { dutyDays: 0 };
+      const remainingStartISO = addIsoDays(todayISO, 1);
+      const remainingRange = remainingStartISO <= endISO ? countServiceDays(remainingStartISO, endISO, holidayMap) : { calendarDays: 0, fridays: 0, officialHolidays: 0, overlap: 0, daysOff: 0, dutyDays: 0, holidayDates: [] };
+      const completedDuty = Math.min(fullRange.dutyDays, elapsedDutyRange.dutyDays || 0);
+      const remainingDuty = Math.max(0, fullRange.dutyDays - completedDuty);
+      const progress = fullRange.dutyDays > 0 ? Math.min(100, Math.max(0, completedDuty / fullRange.dutyDays * 100)) : 100;
+      const pct = progress.toFixed(1);
       const remHours = Math.floor((remainingMs % SERVICE_DAY) / 3600000);
       const remMinutes = Math.floor((remainingMs % 3600000) / 60000);
       const remSeconds = Math.floor((remainingMs % 60000) / 1000);
-      const completed = jalaliDateDifference(start, now);
-      const remaining = jalaliDateDifference(now, end);
-      const pct = progress.toFixed(1);
+      const completedDate = todayISO > endISO ? end : new Date(`${todayISO}T12:00:00+03:30`);
+      const completedCalendar = jalaliDateDifference(start, completedDate);
 
       fill.style.width = `${pct}%`;
       marker.style.left = `${pct}%`;
-      percent.textContent = `${persianNumber(Math.floor(progress))}٪`;
+      percent.textContent = `${new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 }).format(progress)}٪`;
       const progressBar = $('#service-progress-bar');
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(Math.round(progress)));
-      remainingDaysEl.textContent = persianNumber(Math.ceil(remainingMs / SERVICE_DAY));
-      setText('#service-rem-days', persianNumber(remainingWholeDays));
+
+      setText('#remaining-days', persianNumber(remainingCalendar));
+      setText('#service-rem-days', persianNumber(Math.floor(remainingMs / SERVICE_DAY)));
       setText('#service-rem-hours', persianNumber(remHours).padStart(2, '۰'));
       setText('#service-rem-minutes', persianNumber(remMinutes).padStart(2, '۰'));
       setText('#service-rem-seconds', persianNumber(remSeconds).padStart(2, '۰'));
-      setText('#service-countdown-calendar', remainingMs > 0 ? `${persianNumber(remaining.totalMonths ?? 0)} ماه و ${persianNumber(remaining.days)} روز تقویمی باقی‌مانده` : 'زمان محاسباتی پایان خدمت فرا رسیده است');
-      setText('#service-elapsed-calendar', `${persianNumber(completed.years)} سال · ${persianNumber(completed.months)} ماه · ${persianNumber(completed.days)} روز`);
-      setText('#service-elapsed-days', persianNumber(elapsedDays));
-      setText('#service-elapsed-days-inline', persianNumber(elapsedDays));
+      setText('#service-countdown-calendar', remainingMs > 0 ? `${persianNumber(remainingCalendar)} روز تقویمی · ${persianNumber(remainingDuty)} روز حضور تا ترخیص` : 'زمان محاسباتی پایان خدمت فرا رسیده است');
+      setText('#service-elapsed-calendar', `${persianNumber(completedCalendar.years)} سال · ${persianNumber(completedCalendar.months)} ماه · ${persianNumber(completedCalendar.days)} روز`);
+      setText('#service-elapsed-days', persianNumber(elapsedCalendar));
+      setText('#service-elapsed-days-inline', persianNumber(elapsedCalendar));
       setText('#service-elapsed-hours', persianNumber(elapsedHours));
       setText('#service-elapsed-minutes', persianNumber(elapsedMinutes));
       setText('#service-elapsed-seconds', persianNumber(elapsedSeconds));
+      setText('#service-duty-elapsed', persianNumber(completedDuty));
+      setText('#service-duty-remaining', persianNumber(remainingDuty));
+      setText('#service-duty-remaining-inline', persianNumber(remainingDuty));
+      setText('#service-future-fridays', persianNumber(remainingRange.fridays));
+      setText('#service-future-holidays', persianNumber(remainingRange.officialHolidays - remainingRange.overlap));
+      setText('#service-future-offdays', persianNumber(remainingRange.daysOff));
+      setText('#service-duty-progress-note', `${persianNumber(completedDuty)} از ${persianNumber(fullRange.dutyDays)} روز حضور محاسبه‌شده تکمیل شده است.`);
       setText('#service-last-update', tehranDateTimeFormatter.format(now));
-      const completedService = remainingMs <= 0;
+
+      const completedService = todayISO >= endISO;
       const card = $('#service-tracker');
       card?.classList.toggle('service-completed', completedService);
       setText('#service-summary-status-text', completedService ? 'COMPLETED' : 'LIVE TRACKER');
       setText('#service-live-label', completedService ? 'COMPLETE' : 'LIVE');
-      if (completedService) setText('#service-countdown-calendar', 'زمان محاسباتی پایان خدمت فرا رسیده است');
-      // Keep the source dates visible and the remaining-time calculation deterministic in Asia/Tehran.
-      void totalHours;
+      if (completedService) setText('#service-countdown-calendar', 'به تاریخ پایان محاسباتی رسیده‌ایم؛ تاریخ نهایی را با یگان تطبیق بده.');
     };
     update();
     window.setInterval(() => { if (!document.hidden) update(); }, 1000);

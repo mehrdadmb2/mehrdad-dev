@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "title": "Iran official public holidays — Persian calendar",
+  "timezone": "Asia/Tehran",
+  "coverage": [
+    1404,
+    1405
+  ],
+  "verifiedAt": "2026-12-14",
+  "source": "The official day tables published by the Calendar Center of the Institute of Geophysics, University of Tehran. The date/title list is cross-checked against the public holiday extracts from FarsiUI.",
+  "sourceUrls": {
+    "1404OfficialCalendar": "https://iec-md.org/pdf/taghvim_1404.pdf",
+    "1404HolidayIndex": "https://raw.githubusercontent.com/MiladJoodi/FarsiUI/main/calendar/years/1404/holidays.json",
+    "1405OfficialCalendar": "https://www.avazehgostar.com/file/pdf/calendar_1405",
+    "1405HolidayIndex": "https://raw.githubusercontent.com/MiladJoodi/FarsiUI/main/calendar/years/1405/holidays.json"
+  },
+  "countingRules": [
+    "Friday is treated as a non-attendance day independently of the official-holiday data.",
+    "An official holiday that falls on Friday is counted once, not twice.",
+    "Only dates marked as official holidays are included; ordinary observances are not treated as days off."
+  ],
+  "items": [
+    {
+      "date": "1404-01-01",
+      "title": "آغاز نوروز",
+      "category": "national"
+    },
+    {
+      "date": "1404-01-02",
+      "title": "شهادت حضرت علی؛ عید نوروز",
+      "category": "national-religious"
+    },
+    {
+      "date": "1404-01-03",
+      "title": "عید نوروز",
+      "category": "national"
+    },
+    {
+      "date": "1404-01-04",
+      "title": "عید نوروز",
+      "category": "national"
+    },
+    {
+      "date": "1404-01-11",
+      "title": "عید سعید فطر",
+      "category": "religious"
+    },
+    {
+      "date": "1404-01-12",
+      "title": "تعطیل عید فطر؛ روز جمهوری اسلامی ایران",
+      "category": "national-religious"
+    },
+    {
+      "date": "1404-01-13",
+      "title": "روز طبیعت (سیزده‌به‌در)",
+      "category": "national"
+    },
+    {
+      "date": "1404-02-04",
+      "title": "شهادت امام جعفر صادق",
+      "category": "religious"
+    },
+    {
+      "date": "1404-03-14",
+      "title": "رحلت امام خمینی",
+      "category": "national"
+    },
+    {
+      "date": "1404-03-15",
+      "title": "قیام ۱۵ خرداد",
+      "category": "national"
+    },
+    {
+      "date": "1404-03-16",
+      "title": "عید سعید قربان",
+      "category": "religious"
+    },
+    {
+      "date": "1404-03-24",
+      "title": "عید سعید غدیر خم",
+      "category": "religious"
+    },
+    {
+      "date": "1404-04-14",
+      "title": "تاسوعای حسینی",
+      "category": "religious"
+    },
+    {
+      "date": "1404-04-15",
+      "title": "عاشورای حسینی",
+      "category": "religious"
+    },
+    {
+      "date": "1404-05-23",
+      "title": "اربعین حسینی",
+      "category": "religious"
+    },
+    {
+      "date": "1404-05-31",
+      "title": "رحلت رسول اکرم و شهادت امام حسن مجتبی",
+      "category": "religious"
+    },
+    {
+      "date": "1404-06-02",
+      "title": "شهادت امام رضا",
+      "category": "religious"
+    },
+    {
+      "date": "1404-06-10",
+      "title": "شهادت امام حسن عسکری و آغاز امامت حضرت ولی‌عصر",
+      "category": "religious"
+    },
+    {
+      "date": "1404-06-19",
+      "title": "میلاد رسول اکرم و امام جعفر صادق",
+      "category": "religious"
+    },
+    {
+      "date": "1404-09-03",
+      "title": "شهادت حضرت فاطمه زهرا",
+      "category": "religious"
+    },
+    {
+      "date": "1404-10-13",
+      "title": "ولادت امام علی و روز پدر",
+      "category": "religious"
+    },
+    {
+      "date": "1404-10-27",
+      "title": "مبعث رسول اکرم",
+      "category": "religious"
+    },
+    {
+      "date": "1404-11-15",
+      "title": "ولادت حضرت قائم و جشن نیمه شعبان",
+      "category": "religious"
+    },
+    {
+      "date": "1404-11-22",
+      "title": "پیروزی انقلاب اسلامی",
+      "category": "national"
+    },
+    {
+      "date": "1404-12-20",
+      "title": "شهادت حضرت علی",
+      "category": "religious"
+    },
+    {
+      "date": "1404-12-29",
+      "title": "روز ملی شدن صنعت نفت ایران",
+      "category": "national"
+    },
+    {
+      "date": "1405-01-01",
+      "title": "عید سعید فطر؛ آغاز نوروز",
+      "category": "national-religious"
+    },
+    {
+      "date": "1405-01-02",
+      "title": "تعطیل عید فطر؛ عید نوروز",
+      "category": "national-religious"
+    },
+    {
+      "date": "1405-01-03",
+      "title": "عید نوروز",
+      "category": "national"
+    },
+    {
+      "date": "1405-01-04",
+      "title": "عید نوروز",
+      "category": "national"
+    },
+    {
+      "date": "1405-01-12",
+      "title": "روز جمهوری اسلامی ایران",
+      "category": "national"
+    },
+    {
+      "date": "1405-01-13",
+      "title": "روز طبیعت (سیزده‌به‌در)",
+      "category": "national"
+    },
+    {
+      "date": "1405-01-25",
+      "title": "شهادت امام جعفر صادق",
+      "category": "religious"
+    },
+    {
+      "date": "1405-03-06",
+      "title": "عید سعید قربان",
+      "category": "religious"
+    },
+    {
+      "date": "1405-03-14",
+      "title": "عید سعید غدیر خم؛ رحلت امام خمینی",
+      "category": "national-religious"
+    },
+    {
+      "date": "1405-03-15",
+      "title": "قیام ۱۵ خرداد",
+      "category": "national"
+    },
+    {
+      "date": "1405-04-03",
+      "title": "تاسوعای حسینی",
+      "category": "religious"
+    },
+    {
+      "date": "1405-04-04",
+      "title": "عاشورای حسینی",
+      "category": "religious"
+    },
+    {
+      "date": "1405-05-13",
+      "title": "اربعین حسینی",
+      "category": "religious"
+    },
+    {
+      "date": "1405-05-21",
+      "title": "رحلت رسول اکرم و شهادت امام حسن مجتبی",
+      "category": "religious"
+    },
+    {
+      "date": "1405-05-22",
+      "title": "شهادت امام رضا",
+      "category": "religious"
+    },
+    {
+      "date": "1405-05-30",
+      "title": "شهادت امام حسن عسکری و آغاز امامت حضرت ولی‌عصر",
+      "category": "religious"
+    },
+    {
+      "date": "1405-06-08",
+      "title": "میلاد رسول اکرم و امام جعفر صادق",
+      "category": "religious"
+    },
+    {
+      "date": "1405-08-22",
+      "title": "شهادت حضرت فاطمه زهرا",
+      "category": "religious"
+    },
+    {
+      "date": "1405-10-02",
+      "title": "ولادت امام علی و روز پدر",
+      "category": "religious"
+    },
+    {
+      "date": "1405-10-16",
+      "title": "مبعث رسول اکرم",
+      "category": "religious"
+    },
+    {
+      "date": "1405-11-04",
+      "title": "ولادت حضرت قائم و جشن نیمه شعبان",
+      "category": "religious"
+    },
+    {
+      "date": "1405-11-22",
+      "title": "پیروزی انقلاب اسلامی",
+      "category": "national"
+    },
+    {
+      "date": "1405-12-09",
+      "title": "شهادت حضرت علی",
+      "category": "religious"
+    },
+    {
+      "date": "1405-12-19",
+      "title": "عید سعید فطر",
+      "category": "religious"
+    },
+    {
+      "date": "1405-12-20",
+      "title": "تعطیل به مناسبت عید سعید فطر",
+      "category": "religious"
+    },
+    {
+      "date": "1405-12-29",
+      "title": "روز ملی شدن صنعت نفت ایران",
+      "category": "national"
+    }
+  ]
+}
