@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
   "name": "smarthome",
-  "fetchedAt": "2026-12-16T15:43:19+03:30",
+  "fetchedAt": "2026-12-18T19:49:22+03:30",
   "source": "https://raw.githubusercontent.com/mehrdadmb2/PySmartHome-PC/main/data/status.json",
   "raw": {
     "schema_version": 3,
-    "generated_at": "2026-12-16T15:43:19+03:30",
+    "generated_at": "2026-12-18T19:49:22+03:30",
     "timezone": "Asia/Tehran",
     "nodes": {
       "esp32_1": {
         "name": "Room 1 • Hub",
-        "online": false,
-        "temperature": 24.8,
-        "humidity": 36.6,
-        "last_seen": "2026-12-16T14:02:16+03:30",
-        "latency_ms": 25,
-        "samples": 5303,
-        "consecutive_failures": 600
+        "online": true,
+        "temperature": 25,
+        "humidity": 47,
+        "last_seen": "2026-12-18T19:49:22+03:30",
+        "latency_ms": 28,
+        "samples": 558,
+        "consecutive_failures": 0
       },
       "esp32_s3": {
         "name": "Room 2 • Sensor S3",
-        "online": false,
-        "temperature": 28.3,
-        "humidity": 26.8,
-        "last_seen": "2026-12-16T14:02:16+03:30",
-        "latency_ms": 26,
-        "samples": 5304,
-        "consecutive_failures": 600
+        "online": true,
+        "temperature": 28.9,
+        "humidity": 38,
+        "last_seen": "2026-12-18T19:49:22+03:30",
+        "latency_ms": 16,
+        "samples": 557,
+        "consecutive_failures": 0
       }
     },
     "server": {
-      "uptime_seconds": 59203,
-      "last_poll": "2026-12-16T15:43:19+03:30",
-      "last_publish": "2026-12-16T15:38:21+03:30",
+      "uptime_seconds": 178487,
+      "last_poll": "2026-12-18T19:49:22+03:30",
+      "last_publish": "2026-12-18T19:44:30+03:30",
       "publish_ok": true
     },
     "thresholds": {
