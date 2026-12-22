@@ -1,83 +1,83 @@
 {
   "schema_version": 1,
   "name": "smarthome",
-  "fetchedAt": "2026-12-22T19:23:38+03:30",
+  "fetchedAt": "2026-12-23T00:58:39+03:30",
   "source": "https://raw.githubusercontent.com/mehrdadmb2/PySmartHome-PC/main/data/status.json",
   "raw": {
-    "generated_at": "2026-12-22T19:23:38+03:30",
+    "generated_at": "2026-12-23T00:58:39+03:30",
     "nodes": {
       "esp32_1": {
         "consecutive_failures": 0,
-        "humidity": 29.1,
-        "last_seen": "2026-12-22T19:23:36+03:30",
-        "latency_ms": 19,
+        "humidity": 24.8,
+        "last_seen": "2026-12-23T00:58:36+03:30",
+        "latency_ms": 21,
         "name": "Room 1 • Hub",
         "online": true,
-        "samples": 6892,
-        "temperature": 23
+        "samples": 8902,
+        "temperature": 25.5
       },
       "esp32_s3": {
         "consecutive_failures": 0,
-        "humidity": 20.3,
-        "last_seen": "2026-12-22T19:23:36+03:30",
-        "latency_ms": 16,
+        "humidity": 20,
+        "last_seen": "2026-12-23T00:58:36+03:30",
+        "latency_ms": 15,
         "name": "Room 2 • Sensor S3",
         "online": true,
-        "samples": 6894,
-        "temperature": 25.8
+        "samples": 8895,
+        "temperature": 26.7
       }
     },
     "schema_version": 6,
     "server": {
-      "active_day": "2026-12-22",
+      "active_day": "2026-12-23",
       "active_day_files": {
-        "esp32_1_2026-12-22.csv": {
-          "rows": 4776,
-          "sha256": "a0796e5a70b67629586229d33ec28f1ae4673575ff2e91ae9772bebe6a531a40",
-          "size_bytes": 100351,
+        "esp32_1_2026-12-23.csv": {
+          "rows": 498,
+          "sha256": "2cfb4c4371b75373358c37bf06771b5a9a91614ba1d5b5d617efe3d6c813e119",
+          "size_bytes": 10514,
           "valid": true
         },
-        "esp32_s3_2026-12-22.csv": {
-          "rows": 4777,
-          "sha256": "9abb6f45c53dfd184f9d6601b23f410041452d303206a5d453783945a900e895",
-          "size_bytes": 100372,
+        "esp32_s3_2026-12-23.csv": {
+          "rows": 498,
+          "sha256": "379c17e7d882f44b99891c2f0bb2597060fce5ec5b5649800fc56acb57643926",
+          "size_bytes": 10514,
           "valid": true
         }
       },
       "last_full_audit_at": "2026-12-24T12:08:46Z",
-      "last_poll": "2026-12-22T19:23:36+03:30",
-      "last_publish": "2026-12-22T19:19:00+03:30",
+      "last_poll": "2026-12-23T00:58:36+03:30",
+      "last_publish": "2026-12-23T00:53:52+03:30",
       "last_successful_sync_at": "2026-12-25T11:48:46Z",
-      "last_sync_attempt_at": "2026-12-22T19:23:38+03:30",
-      "last_sync_duration_seconds": 22.07,
+      "last_sync_attempt_at": "2026-12-23T00:58:39+03:30",
+      "last_sync_duration_seconds": 12.74,
       "last_sync_error": "GitHub request failed (GET contents/data/sync_manifest.json?ref=main): HTTPSConnectionPool(host='api.github.com', port=443): Max retries exceeded with url: /repos/mehrdadmb2/PySmartHome-PC/contents/data/sync_manifest.json?ref=main (Caused by NameResolutionError(\"HTTPSConnection(host='api.github.com', port=443): Failed to resolve 'api.github.com' ([Errno 11001] getaddrinfo failed)\"))",
       "last_sync_result": {
         "baseline_reconciled": 0,
-        "commit_sha": "e94bd6979e7f50e71ea3a341970c82f3e7504005",
-        "completed_at": "2026-12-22T19:19:00+03:30",
+        "commit_sha": "ac0aaec485b54fa1dcbff61ede84d46d2b29c685",
+        "completed_at": "2026-12-23T00:53:52+03:30",
         "downloaded": 0,
         "full_audit": false,
         "merged": 3,
         "published_paths": [
-          "esp32_1_2026-12-22.csv",
-          "esp32_s3_2026-12-22.csv",
+          "esp32_1_2026-12-23.csv",
+          "esp32_s3_2026-12-23.csv",
           "status.json",
           "sync_manifest.json"
         ],
         "recovered": 0,
         "uploaded": 3,
         "verified_required_files": [
-          "esp32_1_2026-12-22.csv",
-          "esp32_s3_2026-12-22.csv"
+          "esp32_1_2026-12-23.csv",
+          "esp32_s3_2026-12-23.csv"
         ]
       },
       "poll_interval_seconds": 10,
-      "publish_attempt_at": "2026-12-22T19:23:38+03:30",
+      "publish_attempt_at": "2026-12-23T00:58:39+03:30",
       "publish_interval_seconds": 300,
       "publish_ok": true,
-      "snapshot_created_at": "2026-12-22T19:23:38+03:30",
+      "snapshot_created_at": "2026-12-23T00:58:39+03:30",
       "sync_in_progress": true,
-      "uptime_seconds": 91222
+      "uptime_seconds": 111323
     },
     "thresholds": {
       "temperature_alert_c": 35
