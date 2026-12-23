@@ -308,7 +308,8 @@
   function initSkills(){const bars=$$('.skill-fill'),run=b=>b.style.width=b.dataset.width||'0%';if(!('IntersectionObserver'in window)){bars.forEach(run);return;}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target);}}),{threshold:.25});bars.forEach(b=>io.observe(b));}
   const SERVICE_CONFIG = Object.freeze({
     start: '2025-08-23',
-    originalEnd: '2027-05-23',
+    // User-confirmed final discharge date after applying the exact 114-day credit.
+    dischargeDate: '2027-01-27',
     reductionDays: 114,
     timezone: 'Asia/Tehran',
     holidayDataUrl: 'data/iran-holidays.json'
@@ -413,6 +414,197 @@
     container.appendChild(list);
   }
 
+  function findJalaliMonthStartISO(year, month) {
+    // The Persian year begins around 20/21 March. A ±12-day scan absorbs leap-year
+    // and civil-calendar differences without assuming a fixed month length.
+    const approximate = Date.UTC(year + 621, 2, 20 + (month - 1) * 30, 12);
+    for (let offset = -12; offset <= 12; offset += 1) {
+      const stamp = approximate + offset * SERVICE_DAY;
+      const parts = getJalaliParts(new Date(stamp));
+      if (parts.year === year && parts.month === month && parts.day === 1) {
+        return utcDayToIso(stamp);
+      }
+    }
+    throw new Error(`Could not resolve Jalali month start: ${year}/${month}`);
+  }
+
+  function getJalaliMonthData(year, month, holidayMap, startISO, endISO) {
+    const start = findJalaliMonthStartISO(year, month);
+    const nextMonth = month === 12
+      ? findJalaliMonthStartISO(year + 1, 1)
+      : findJalaliMonthStartISO(year, month + 1);
+    const days = dayDifference(start, nextMonth);
+    let coveredDays = 0;
+    let fridays = 0;
+    let holidays = 0;
+    let dutyDays = 0;
+
+    for (let day = 0; day < days; day += 1) {
+      const iso = addIsoDays(start, day);
+      if (iso < startISO || iso > endISO) continue;
+      coveredDays += 1;
+      const isFriday = new Date(isoToUtcDay(iso)).getUTCDay() === 5;
+      const key = getJalaliKey(new Date(isoToUtcDay(iso)));
+      const isHoliday = holidayMap.has(key);
+      if (isFriday) fridays += 1;
+      if (isHoliday) holidays += 1;
+      if (!isFriday && !isHoliday) dutyDays += 1;
+    }
+
+    return { start, days, coveredDays, fridays, holidays, dutyDays };
+  }
+
+  function initServiceMonthCalendar({ startISO, endISO, holidayMap }) {
+    const grid = $('#service-month-grid');
+    const label = $('#service-calendar-month-label');
+    const summary = $('#service-calendar-month-summary');
+    const selectedInfo = $('#service-calendar-selected');
+    const previous = $('#service-month-prev');
+    const next = $('#service-month-next');
+    if (!grid || !label || !summary || !selectedInfo || !previous || !next) return;
+
+    const first = getJalaliParts(new Date(`${startISO}T12:00:00Z`));
+    const final = getJalaliParts(new Date(`${endISO}T12:00:00Z`));
+    const minMonthIndex = first.year * 12 + first.month - 1;
+    const maxMonthIndex = final.year * 12 + final.month - 1;
+    let currentMonthIndex = maxMonthIndex;
+    let selectedISO = endISO;
+    const todayISO = getTehranTodayIso();
+    const weekdayFormatter = new Intl.DateTimeFormat('fa-IR', {
+      weekday: 'long',
+      timeZone: SERVICE_CONFIG.timezone
+    });
+
+    const monthParts = index => ({
+      year: Math.floor(index / 12),
+      month: index % 12 + 1
+    });
+
+    function renderSelectedDate() {
+      const date = new Date(`${selectedISO}T12:00:00+03:30`);
+      const key = getJalaliKey(date);
+      const holiday = holidayMap.get(key);
+      const friday = date.getUTCDay() === 5;
+      const title = selectedISO === endISO
+        ? 'روز ترخیص محاسباتی'
+        : selectedISO === startISO
+          ? 'روز شروع خدمت'
+          : holiday
+            ? `تعطیل رسمی · ${holiday.title}`
+            : friday
+              ? 'جمعه · روز غیرحضوری'
+              : 'روز کاری محاسباتی';
+
+      selectedInfo.replaceChildren();
+      const iconWrap = document.createElement('span');
+      iconWrap.className = 'service-calendar-selected-icon';
+      const icon = document.createElement('i');
+      icon.className = selectedISO === endISO ? 'fas fa-flag-checkered' : holiday ? 'fas fa-calendar-xmark' : friday ? 'fas fa-moon' : 'fas fa-calendar-day';
+      icon.setAttribute('aria-hidden', 'true');
+      iconWrap.appendChild(icon);
+
+      const copy = document.createElement('div');
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      const detail = document.createElement('span');
+      detail.textContent = `${jalaliLabel(key)} · ${weekdayFormatter.format(date)} · ${selectedISO}`;
+      copy.append(heading, detail);
+      selectedInfo.append(iconWrap, copy);
+    }
+
+    function render() {
+      const { year, month } = monthParts(currentMonthIndex);
+      const monthData = getJalaliMonthData(year, month, holidayMap, startISO, endISO);
+      const monthName = jalaliMonthNames[month - 1];
+      label.textContent = `${monthName} ${persianNumber(year)}`;
+      summary.textContent = `${persianNumber(monthData.days)} روز در ماه · در بازهٔ خدمت: ${persianNumber(monthData.coveredDays)} روز، ${persianNumber(monthData.fridays)} جمعه، ${persianNumber(monthData.holidays)} تعطیل رسمی و ${persianNumber(monthData.dutyDays)} روز حضور`;
+      previous.disabled = currentMonthIndex <= minMonthIndex;
+      next.disabled = currentMonthIndex >= maxMonthIndex;
+
+      grid.replaceChildren();
+      const firstWeekday = new Date(isoToUtcDay(monthData.start)).getUTCDay();
+      const leadingCells = (firstWeekday + 1) % 7; // Iran week starts on Saturday.
+      for (let blank = 0; blank < leadingCells; blank += 1) {
+        const spacer = document.createElement('span');
+        spacer.className = 'service-day-empty';
+        spacer.setAttribute('aria-hidden', 'true');
+        grid.appendChild(spacer);
+      }
+
+      for (let day = 1; day <= monthData.days; day += 1) {
+        const iso = addIsoDays(monthData.start, day - 1);
+        const date = new Date(isoToUtcDay(iso));
+        const key = getJalaliKey(date);
+        const holiday = holidayMap.get(key);
+        const friday = date.getUTCDay() === 5;
+        const inServiceRange = iso >= startISO && iso <= endISO;
+        const isToday = iso === todayISO;
+        const isStart = iso === startISO;
+        const isDischarge = iso === endISO;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'service-day';
+        button.setAttribute('role', 'gridcell');
+        button.setAttribute('aria-pressed', String(iso === selectedISO));
+        button.disabled = !inServiceRange;
+        if (friday) button.classList.add('is-friday');
+        if (holiday) button.classList.add('is-holiday');
+        if (isToday) button.classList.add('is-today');
+        if (isStart) button.classList.add('is-start');
+        if (isDischarge) button.classList.add('is-discharge');
+        if (iso === selectedISO) button.classList.add('is-selected');
+        if (!inServiceRange) button.classList.add('is-out-of-range');
+
+        const dayNumber = document.createElement('span');
+        dayNumber.className = 'service-day-number';
+        dayNumber.textContent = persianNumber(day);
+        button.appendChild(dayNumber);
+
+        if (friday || holiday || isStart || isDischarge) {
+          const marker = document.createElement('span');
+          marker.className = 'service-day-marker';
+          marker.setAttribute('aria-hidden', 'true');
+          button.appendChild(marker);
+        }
+
+        const state = isDischarge
+          ? 'تاریخ ترخیص'
+          : holiday
+            ? `تعطیل رسمی: ${holiday.title}`
+            : friday
+              ? 'جمعه'
+              : isStart
+                ? 'شروع خدمت'
+                : 'روز خدمت';
+        button.setAttribute('aria-label', `${jalaliLabel(key)}، ${state}`);
+        button.title = `${jalaliLabel(key)} · ${state}`;
+        button.addEventListener('click', () => {
+          if (!inServiceRange) return;
+          selectedISO = iso;
+          render();
+        });
+        grid.appendChild(button);
+      }
+
+      renderSelectedDate();
+    }
+
+    previous.addEventListener('click', () => {
+      if (currentMonthIndex > minMonthIndex) {
+        currentMonthIndex -= 1;
+        render();
+      }
+    });
+    next.addEventListener('click', () => {
+      if (currentMonthIndex < maxMonthIndex) {
+        currentMonthIndex += 1;
+        render();
+      }
+    });
+
+    render();
+  }
+
   async function initRoadmap() {
     const root = $('#service-tracker');
     if (!root) return;
@@ -427,8 +619,12 @@
     const progressBar = root.querySelector('#service-progress-bar');
     const calendarChip = root.querySelector('#service-calendar-chip');
     const startISO = SERVICE_CONFIG.start;
-    const originalEndISO = SERVICE_CONFIG.originalEnd;
-    const endISO = subtractIsoDays(originalEndISO, SERVICE_CONFIG.reductionDays);
+    const endISO = SERVICE_CONFIG.dischargeDate;
+    const originalEndISO = addIsoDays(endISO, SERVICE_CONFIG.reductionDays);
+    const verifiedEndISO = subtractIsoDays(originalEndISO, SERVICE_CONFIG.reductionDays);
+    if (verifiedEndISO !== endISO) {
+      throw new Error(`Service date verification failed: ${verifiedEndISO} !== ${endISO}`);
+    }
     const deadline = new Date(`${endISO}T00:00:00+03:30`);
     const start = new Date(`${startISO}T00:00:00+03:30`);
     const originalEnd = new Date(`${originalEndISO}T00:00:00+03:30`);
@@ -440,6 +636,13 @@
     setText('#service-end-date', jalaliDisplayFormatter.format(deadline));
     setText('#service-final-date-inline', jalaliDisplayFormatter.format(deadline));
     setText('#service-end-date-gregorian', endISO);
+    setText('#service-end-date-weekday', new Intl.DateTimeFormat('fa-IR', {
+      weekday: 'long', timeZone: SERVICE_CONFIG.timezone
+    }).format(deadline));
+    setText('#service-original-end-date-gregorian', originalEndISO);
+    setText('#service-note-final-date', jalaliDisplayFormatter.format(deadline));
+    setText('#service-note-original-date', jalaliDisplayFormatter.format(originalEnd));
+    setText('#service-note-final-iso', endISO);
     setText('#service-total-days', persianNumber(totalCalendar));
     setText('#service-deduction-days', persianNumber(SERVICE_CONFIG.reductionDays));
 
@@ -459,8 +662,11 @@
       if (!data || !Array.isArray(data.items) || !Array.isArray(data.coverage)) {
         throw new Error('ساختار فایل تقویم معتبر نیست');
       }
-      if (![1404, 1405].every(year => data.coverage.includes(year))) {
-        throw new Error('پوشش سال‌های موردنیاز ۱۴۰۴ و ۱۴۰۵ در فایل تقویم کامل نیست');
+      const firstCalendarYear = getJalaliParts(new Date(`${startISO}T12:00:00Z`)).year;
+      const finalCalendarYear = getJalaliParts(new Date(`${endISO}T12:00:00Z`)).year;
+      const requiredCalendarYears = [...new Set([firstCalendarYear, finalCalendarYear])];
+      if (!requiredCalendarYears.every(year => data.coverage.includes(year))) {
+        throw new Error(`پوشش سال‌های ${requiredCalendarYears.join(' و ')} در فایل تقویم کامل نیست`);
       }
       const validItems = data.items.filter(item =>
         item && typeof item.date === 'string' && /^14\d{2}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(item.date) &&
@@ -478,6 +684,7 @@
 
     const fullRange = countServiceDays(startISO, endISO, holidayMap);
     renderServiceHolidayList(fullRange.holidayDates);
+    initServiceMonthCalendar({ startISO, endISO, holidayMap });
     setText('#service-calendar-source', calendarLoadFailed
       ? `خطای بارگذاری تقویم: ${calendarError} · محاسبه موقت با حذف جمعه‌ها انجام می‌شود.`
       : calendarSourceLabel);
@@ -570,6 +777,54 @@
   function initCopy(){ $$('[data-copy-target]').forEach(b=>b.addEventListener('click',async()=>{const t=$(`#${b.dataset.copyTarget}`);if(!t)return;try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(t.textContent.trim());else{const x=document.createElement('textarea');x.value=t.textContent.trim();document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();}const old=b.innerHTML;b.innerHTML='<i class="fas fa-check"></i> Copied';b.classList.add('copied');toast('Wallet address copied.','success');setTimeout(()=>{b.innerHTML=old;b.classList.remove('copied');},1800);}catch(_){toast('Copy failed. Please copy manually.','error');}})); $('#copy-profile')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Mehrdad Behrouzi — Computer Engineer, IoT & Embedded Developer\nhttps://mehrdadmb2.github.io/mehrdad-dev/');toast('Profile link copied.','success');}catch(_){toast('Could not copy profile link.','error');}});}
 
   async function loadGithub(){const btn=$('#refresh-github');const run=async()=>{btn?.classList.add('spinning');try{const [{repos,source},user]=await Promise.all([getRepos(),fetchJSON(`${CONFIG.githubApi}/users/${CONFIG.githubUser}`)]);allRepos=repos.filter(r=>!r.private&&!r.archived);allLiveSites=discoverSites(allRepos);renderStats(user,allRepos,source);renderProjects();renderSites();}catch(e){console.warn(e);const stale=readCache(true);if(Array.isArray(stale)){allRepos=stale.filter(r=>!r.private&&!r.archived);allLiveSites=discoverSites(allRepos);renderStats(null,allRepos,'stale-cache');renderProjects();renderSites();}else{if($('#github-status'))$('#github-status').textContent='GitHub temporarily unavailable';toast('GitHub data could not be loaded. The rest of the site is still available.','error');}}finally{btn?.classList.remove('spinning');}};btn?.addEventListener('click',run);await run();}
+  function initMotionEnhancements() {
+    const selector = [
+      '.project-card', '.website-card', '.contact-card', '.donate-card',
+      '.service-hero-panel', '.service-countdown-card', '.service-progress-panel',
+      '.service-duty-card', '.service-metric-card', '.service-detail-card',
+      '.service-calendar-widget', '.location-card'
+    ].join(',');
+    const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+    const shouldAnimate = finePointer && !reducedMotion();
+
+    const enhance = element => {
+      if (!(element instanceof HTMLElement) || element.classList.contains('reactbits-surface')) return;
+      element.classList.add('reactbits-surface');
+      const spotlight = document.createElement('span');
+      spotlight.className = 'reactbits-spotlight';
+      spotlight.setAttribute('aria-hidden', 'true');
+      element.prepend(spotlight);
+
+      if (!shouldAnimate) return;
+      element.addEventListener('pointermove', event => {
+        const rect = element.getBoundingClientRect();
+        element.style.setProperty('--spot-x', `${Math.max(0, Math.min(rect.width, event.clientX - rect.left))}px`);
+        element.style.setProperty('--spot-y', `${Math.max(0, Math.min(rect.height, event.clientY - rect.top))}px`);
+      }, { passive: true });
+      element.addEventListener('pointerleave', () => {
+        element.style.setProperty('--spot-x', '50%');
+        element.style.setProperty('--spot-y', '50%');
+      }, { passive: true });
+    };
+
+    const enhanceTree = node => {
+      if (!(node instanceof Element)) return;
+      if (node.matches(selector)) enhance(node);
+      node.querySelectorAll(selector).forEach(enhance);
+    };
+
+    document.querySelectorAll(selector).forEach(enhance);
+
+    // GitHub project/site cards are created asynchronously after the first page paint.
+    // Observe additions so dynamically rendered cards receive the same micro-interaction.
+    if ('MutationObserver' in window && document.body) {
+      const observer = new MutationObserver(records => {
+        records.forEach(record => record.addedNodes.forEach(enhanceTree));
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
   function initFooter(){if($('#current-year'))$('#current-year').textContent=new Date().getFullYear();}
 
   async function boot(){
@@ -584,7 +839,7 @@
         if (result && typeof result.then === 'function') result.catch(report);
       } catch (error) { report(error); }
     };
-    safe(initNotificationCenter);safe(initTheme);safe(initMatrixLoader);safe(initGalaxy);safe(initTravelAndBirthday);safe(initNavigation);safe(initScroll);safe(initTyping);safe(initProjectControls);safe(initCommandPalette);safe(initSkills);safe(initRoadmap);safe(initMaps);safe(initHaiku);safe(initCopy);safe(initInteractions);safe(initFooter);
+    safe(initNotificationCenter);safe(initTheme);safe(initMatrixLoader);safe(initGalaxy);safe(initTravelAndBirthday);safe(initNavigation);safe(initScroll);safe(initTyping);safe(initProjectControls);safe(initCommandPalette);safe(initSkills);safe(initRoadmap);safe(initMaps);safe(initHaiku);safe(initCopy);safe(initInteractions);safe(initMotionEnhancements);safe(initFooter);
     recordActivity('Portfolio initialized. Core interface modules are ready.', 'success');
     try{await loadGithub();}catch(e){console.warn(e);}
   }

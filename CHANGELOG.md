@@ -35,3 +35,13 @@
 - Added validated holiday data loading, an explicit fallback status and corrected pre-start remaining-duty-day boundaries.
 - Added a locally optimized hero artwork, a refreshed social preview, an optimized brand mark and custom local SVG illustrations for skills, education, project categories and the service tracker.
 - Added restrained CSS motion with full `prefers-reduced-motion` handling.
+
+## 2026-12-23 — Verified discharge date and interactive Persian calendar
+
+- Set the user-confirmed final discharge date to 1405/11/07 (2027-01-27).
+- Derive the pre-deduction date by adding exactly 114 calendar days; the inverse calculation is asserted.
+- Updated the end-date display, weekday, Gregorian date, total days and all service documentation.
+- Added a navigable Jalali month calendar with Saturday-first layout, dynamic month lengths, today/Friday/official-holiday/start/discharge markers and selected-day details.
+- Refreshed the holiday data verification metadata and canonical University of Tehran Calendar Center source links.
+- Added React Bits-inspired spotlight surfaces and micro-interactions in vanilla CSS/JavaScript, without adding React or build-time dependencies.
+- Expanded service tracker tests for exact date conversion, month lengths, attendance counts and holiday overlap behavior.

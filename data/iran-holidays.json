@@ -6,18 +6,20 @@
     1404,
     1405
   ],
-  "verifiedAt": "2026-12-14",
-  "source": "The official day tables published by the Calendar Center of the Institute of Geophysics, University of Tehran. The date/title list is cross-checked against the public holiday extracts from FarsiUI.",
+  "verifiedAt": "2026-12-23",
+  "source": "Official annual holiday tables prepared by the Calendar Center of the Institute of Geophysics, University of Tehran; cross-checked against the FarsiUI holiday indices for 1404 and 1405.",
   "sourceUrls": {
     "1404OfficialCalendar": "https://iec-md.org/pdf/taghvim_1404.pdf",
     "1404HolidayIndex": "https://raw.githubusercontent.com/MiladJoodi/FarsiUI/main/calendar/years/1404/holidays.json",
-    "1405OfficialCalendar": "https://www.avazehgostar.com/file/pdf/calendar_1405",
+    "1405OfficialCalendar": "https://calendar.ut.ac.ir/documents/2139738/7092644/Calendar-1405.pdf",
+    "1405OfficialCalendarMirror": "https://www.avazehgostar.com/file/pdf/calendar_1405",
     "1405HolidayIndex": "https://raw.githubusercontent.com/MiladJoodi/FarsiUI/main/calendar/years/1405/holidays.json"
   },
   "countingRules": [
-    "Friday is treated as a non-attendance day independently of the official-holiday data.",
+    "Friday is a non-attendance day independently of the official-holiday data.",
     "An official holiday that falls on Friday is counted once, not twice.",
-    "Only dates marked as official holidays are included; ordinary observances are not treated as days off."
+    "Only dates marked as official public holidays in the verified yearly holiday indices are excluded; ordinary observances are not treated as days off.",
+    "The final discharge date is 1405-11-07 (2027-01-27); dates after it do not contribute to the service-period totals."
   ],
   "items": [
     {

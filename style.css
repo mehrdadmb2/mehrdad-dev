@@ -263,3 +263,108 @@ body{background-image:radial-gradient(ellipse at 13% 8%,rgba(14,165,233,.105),tr
 @media(max-width:760px){.hero-tech-art{inset:-5px -10px -5px -10px;border-radius:24px}.hero-orbit{width:150px;height:150px}.hero-orbit-b{width:195px;height:195px}.about-tech-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.service-emblem{width:54px;height:54px}.skills-section-intro>img{width:68px;height:68px}}
 @media(max-width:480px){.about-tech-strip>div{font-size:9px}.about-tech-strip img{width:34px;height:34px}.service-emblem-row{align-items:flex-start}.service-eyebrow{flex-wrap:wrap;font-size:8px}.service-zone{margin-left:0}.hero-right{padding:12px 0}.stats-card{padding:18px}}
 @media(prefers-reduced-motion:reduce){.hero-tech-art img,.hero-orbit,.about-tech-strip img,.feature-icon-art,.skills-section-intro>img,.service-emblem,.service-countdown-unit:after,.service-progress-fill:after{animation:none!important;transition:none!important}}
+
+
+/* 2026 interaction pass — React Bits-inspired spotlight surfaces and micro-motion.
+   Implemented in vanilla CSS/JS so the static GitHub Pages site stays dependency-free. */
+:root{
+  --motion-ease:cubic-bezier(.2,.8,.2,1);
+  --surface-line:rgba(125,211,252,.17);
+}
+html{scrollbar-color:rgba(56,189,248,.42) rgba(9,17,31,.7);scrollbar-width:thin}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:rgba(9,17,31,.72)}
+::-webkit-scrollbar-thumb{border:2px solid rgba(9,17,31,.72);border-radius:99px;background:linear-gradient(180deg,#38bdf8,#22c55e)}
+button,a,.btn,.btn2{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active,.btn2:active{transform:translateY(1px) scale(.985)}
+.reactbits-surface{position:relative;isolation:isolate}
+.reactbits-spotlight{position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(300px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(56,189,248,.14),rgba(34,197,94,.045) 40%,transparent 72%);transition:opacity .28s var(--motion-ease)}
+.reactbits-surface:where(:hover,:focus-within)>.reactbits-spotlight{opacity:1}
+.project-card,.website-card,.contact-card,.donate-card,.service-metric-card,.service-duty-card,.service-detail-card{transition:transform .28s var(--motion-ease),border-color .28s ease,box-shadow .28s ease}
+.project-card:hover,.website-card:hover,.contact-card:hover,.donate-card:hover,.service-metric-card:hover,.service-duty-card:hover,.service-detail-card:hover{border-color:rgba(56,189,248,.32);box-shadow:0 20px 48px rgba(0,0,0,.2),0 0 25px rgba(56,189,248,.055)}
+.service-hero-panel{border-color:rgba(56,189,248,.25);background:radial-gradient(circle at 5% 10%,rgba(56,189,248,.19),transparent 34%),radial-gradient(circle at 94% 95%,rgba(34,197,94,.13),transparent 36%),linear-gradient(135deg,rgba(5,17,33,.97),rgba(7,28,37,.9))}
+.service-countdown-card{border-color:rgba(125,211,252,.2);background:linear-gradient(145deg,rgba(3,10,22,.72),rgba(8,24,34,.72))}
+.service-final-date-card{border-color:rgba(34,197,94,.34);box-shadow:inset 0 1px rgba(255,255,255,.06),0 10px 24px rgba(34,197,94,.045)}
+.service-final-date-card strong{letter-spacing:.015em;text-shadow:0 0 22px rgba(34,197,94,.16)}
+.service-countdown-unit{transition:transform .24s var(--motion-ease),border-color .24s ease,background .24s ease}
+.service-countdown-unit:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.32);background:rgba(56,189,248,.075)}
+.service-duty-card{transition:transform .25s var(--motion-ease),border-color .25s ease,box-shadow .25s ease}
+.service-duty-primary{box-shadow:inset 0 1px rgba(255,255,255,.07),0 12px 30px rgba(34,197,94,.055)}
+.service-calculation-note{border-color:rgba(56,189,248,.22);background:linear-gradient(120deg,rgba(56,189,248,.06),rgba(34,197,94,.035))}
+.service-calculation-note b{color:#7dd3fc;font-family:var(--mono);font-size:.92em;direction:ltr;unicode-bidi:isolate}
+
+/* Interactive Persian calendar */
+.service-calendar-widget{position:relative;isolation:isolate;overflow:hidden;padding:clamp(15px,2.5vw,23px);border:1px solid rgba(56,189,248,.2);border-radius:21px;background:radial-gradient(circle at 100% 0,rgba(56,189,248,.085),transparent 35%),radial-gradient(circle at 0 100%,rgba(34,197,94,.06),transparent 36%),linear-gradient(145deg,rgba(7,19,35,.88),rgba(8,24,31,.82));box-shadow:inset 0 1px rgba(255,255,255,.045),0 15px 38px rgba(0,0,0,.13)}
+.service-calendar-widget:after{content:"";position:absolute;z-index:-1;inset:auto -80px -125px auto;width:250px;height:250px;border:1px solid rgba(56,189,248,.11);border-radius:50%;box-shadow:0 0 0 22px rgba(56,189,248,.018),0 0 0 48px rgba(56,189,248,.014);pointer-events:none}
+.service-calendar-widget-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.service-calendar-widget-head h4{margin:4px 0 5px;color:#f2f8ff;font-size:15px;font-weight:800}
+.service-calendar-widget-head p{max-width:680px;margin:0;color:rgba(203,220,238,.67);font-size:10px;line-height:1.9}
+.service-calendar-range-badge{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;padding:7px 10px;border:1px solid rgba(56,189,248,.18);border-radius:999px;background:rgba(56,189,248,.07);color:#bae6fd;font-size:9px;white-space:nowrap}
+.service-calendar-toolbar{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:10px;margin-bottom:12px;padding:9px;border:1px solid rgba(148,190,220,.12);border-radius:15px;background:rgba(0,0,0,.16)}
+.service-month-nav{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(148,190,220,.16);border-radius:11px;background:rgba(255,255,255,.045);color:#a5f3fc;transition:background .22s,border-color .22s,transform .22s}
+.service-month-nav:hover:not(:disabled){border-color:rgba(56,189,248,.38);background:rgba(56,189,248,.12);transform:translateY(-2px)}
+.service-month-nav:disabled{opacity:.28;cursor:not-allowed}
+.service-month-current{display:grid;justify-items:center;gap:2px;text-align:center}
+.service-month-current strong{color:#f8fafc;font-size:15px;font-weight:800}
+.service-month-current span{color:rgba(203,220,238,.58);font-size:9px;line-height:1.7}
+.service-calendar-weekdays,.service-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.service-calendar-weekdays{margin-bottom:6px}
+.service-calendar-weekdays span{display:grid;place-items:center;min-height:30px;color:rgba(203,220,238,.55);font-size:9px;font-weight:700}
+.service-calendar-weekdays span:last-child{color:#fdba74}
+.service-day-empty{min-width:0;aspect-ratio:1/1}
+.service-day{position:relative;display:grid;place-items:center;align-content:center;gap:3px;min-width:0;min-height:42px;aspect-ratio:1/1;padding:3px;border:1px solid rgba(148,190,220,.105);border-radius:12px;background:rgba(255,255,255,.035);color:#eaf4ff;font:700 12px 'Vazirmatn',Tahoma,sans-serif;font-variant-numeric:tabular-nums;transition:transform .2s var(--motion-ease),background .2s,border-color .2s,box-shadow .2s}
+.service-day:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.11)}
+.service-day:focus-visible{z-index:2;outline:2px solid #7dd3fc;outline-offset:2px}
+.service-day-number{line-height:1.35}
+.service-day-marker{width:5px;height:5px;border-radius:50%;background:#7dd3fc;box-shadow:0 0 7px rgba(125,211,252,.35)}
+.service-day.is-friday{border-color:rgba(251,146,60,.18);background:rgba(251,146,60,.045)}
+.service-day.is-friday .service-day-marker{background:#fb923c;box-shadow:0 0 7px rgba(251,146,60,.45)}
+.service-day.is-holiday{border-color:rgba(251,191,36,.25);background:rgba(251,191,36,.075)}
+.service-day.is-holiday .service-day-marker{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.5)}
+.service-day.is-today{outline:1px solid rgba(56,189,248,.78);outline-offset:1px}
+.service-day.is-start{box-shadow:inset 0 0 0 1px rgba(56,189,248,.16)}
+.service-day.is-discharge{border-color:rgba(34,197,94,.72);background:linear-gradient(145deg,rgba(34,197,94,.22),rgba(56,189,248,.13));color:#d1fae5;box-shadow:0 0 0 1px rgba(34,197,94,.15),0 0 20px rgba(34,197,94,.12)}
+.service-day.is-discharge .service-day-marker{background:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.75)}
+.service-day.is-selected{box-shadow:inset 0 0 0 2px rgba(125,211,252,.78),0 6px 18px rgba(0,0,0,.15)}
+.service-day.is-discharge.is-selected{box-shadow:inset 0 0 0 2px #86efac,0 0 22px rgba(34,197,94,.18)}
+.service-day.is-out-of-range{opacity:.22;cursor:not-allowed;filter:saturate(.35)}
+.service-calendar-legend{display:flex;align-items:center;gap:10px 17px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,190,220,.1);color:rgba(203,220,238,.66);font-size:9px}
+.service-calendar-legend span{display:inline-flex;align-items:center;gap:6px}
+.legend-dot{width:8px;height:8px;border-radius:50%;background:#7dd3fc;box-shadow:0 0 7px rgba(125,211,252,.35)}
+.legend-today{outline:1px solid #7dd3fc;outline-offset:2px;background:transparent}
+.legend-friday{background:#fb923c}.legend-holiday{background:#fbbf24}.legend-discharge{background:#4ade80}
+.service-calendar-selected{display:flex;align-items:center;gap:11px;margin-top:13px;padding:11px 13px;border:1px solid rgba(56,189,248,.17);border-radius:13px;background:rgba(56,189,248,.055)}
+.service-calendar-selected-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:rgba(56,189,248,.11);color:#7dd3fc}
+.service-calendar-selected>div{display:grid;gap:2px;min-width:0}
+.service-calendar-selected strong{color:#f1f8ff;font-size:10px;font-weight:800}
+.service-calendar-selected span:not(.service-calendar-selected-icon){color:rgba(203,220,238,.7);font-size:9px;overflow-wrap:anywhere}
+.service-calendar-empty{grid-column:1/-1;padding:16px;text-align:center;color:rgba(203,220,238,.56);font-size:10px}
+.service-month-grid .service-calendar-empty{display:block}
+
+/* Smaller touch targets remain comfortable on narrow viewports. */
+@media(max-width:760px){
+  .service-calendar-widget{padding:14px;border-radius:17px}
+  .service-calendar-widget-head{flex-direction:column;gap:8px}
+  .service-calendar-widget-head h4{font-size:13px}
+  .service-calendar-range-badge{align-self:flex-start}
+  .service-calendar-weekdays,.service-month-grid{gap:4px}
+  .service-calendar-weekdays span{font-size:8px}
+  .service-day{min-height:37px;border-radius:9px;font-size:11px}
+  .service-calendar-legend{gap:8px 12px}
+}
+@media(max-width:420px){
+  .service-calendar-toolbar{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px;padding:7px}
+  .service-month-nav{width:32px;height:34px}
+  .service-month-current strong{font-size:13px}
+  .service-month-current span{font-size:8px}
+  .service-calendar-weekdays,.service-month-grid{gap:3px}
+  .service-day{min-height:33px;padding:1px;border-radius:8px;font-size:10px}
+  .service-day-marker{width:4px;height:4px}
+  .service-calendar-legend{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reactbits-spotlight{transition:none}
+  .service-day,.service-month-nav,.service-countdown-unit{transition:none}
+  .service-day:hover:not(:disabled),.service-month-nav:hover:not(:disabled){transform:none}
+  button:active,.btn:active,.btn2:active{transform:none}
+}
