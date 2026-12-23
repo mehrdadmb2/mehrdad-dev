@@ -28,6 +28,7 @@ jobs:
           node --check live-hub.js
           node --check analytics.js
           node --check scripts/update-live-data.mjs
+          node --check scripts/test-service-tracker.mjs
 
       - name: Validate JSON data and service dates
         run: |
