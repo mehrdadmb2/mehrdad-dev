@@ -1,30 +1,51 @@
 {
   "schema_version": 1,
   "name": "smarthome",
-  "fetchedAt": "2026-12-23T12:15:15+03:30",
+  "fetchedAt": "2026-12-23T16:32:55Z",
   "source": "https://raw.githubusercontent.com/mehrdadmb2/PySmartHome-PC/main/data/status.json",
   "raw": {
-    "generated_at": "2026-12-23T12:15:15+03:30",
+    "clock": {
+      "age_seconds": 226.4,
+      "error": null,
+      "last_sync_at": "2026-12-23T16:28:58.765428Z",
+      "max_holdover_seconds": 86400,
+      "required_sources": 2,
+      "round_trip_ms": 746.2,
+      "server_time_utc": "2026-12-23T16:32:45.187Z",
+      "source": "HTTPS Date quorum",
+      "sources": [
+        "api.github.com",
+        "www.cloudflare.com"
+      ],
+      "state": "synchronized",
+      "sync_count": 37,
+      "trusted": true
+    },
+    "generated_at": "2026-12-23T16:32:55Z",
     "nodes": {
       "esp32_1": {
         "consecutive_failures": 0,
-        "humidity": 28.3,
-        "last_seen": "2026-12-23T12:15:06+03:30",
-        "latency_ms": 18,
+        "humidity": 28.5,
+        "last_sample_archived": true,
+        "last_seen": "2026-12-23T20:02:44+03:30",
+        "latency_ms": 20,
         "name": "Room 1 • Hub",
+        "node_id": "esp32_hub",
         "online": true,
-        "samples": 301,
-        "temperature": 23.5
+        "samples": 1113,
+        "temperature": 22.1
       },
       "esp32_s3": {
         "consecutive_failures": 0,
-        "humidity": 20.7,
-        "last_seen": "2026-12-23T12:15:06+03:30",
-        "latency_ms": 15,
+        "humidity": 21,
+        "last_sample_archived": true,
+        "last_seen": "2026-12-23T20:02:44+03:30",
+        "latency_ms": 14,
         "name": "Room 2 • Sensor S3",
+        "node_id": "esp32_s3",
         "online": true,
-        "samples": 301,
-        "temperature": 24.8
+        "samples": 1113,
+        "temperature": 23.6
       }
     },
     "schema_version": 6,
@@ -32,44 +53,65 @@
       "active_day": "2026-12-23",
       "active_day_files": {
         "esp32_1_2026-12-23.csv": {
-          "rows": 4525,
-          "sha256": "1861f4869fb190e2a881bf512d3186e198f8769e0c93edf3a5280694500d8735",
-          "size_bytes": 95073,
+          "rows": 6008,
+          "sha256": "f1b8d9d9798a0bcafca4dc3ddf81b45ce1f9caa9cc8975d234f680b5b76544bc",
+          "size_bytes": 126195,
           "valid": true
         },
         "esp32_s3_2026-12-23.csv": {
-          "rows": 4524,
-          "sha256": "2c3fbf5c2a89d665c5fb932ea64c03b764c48331e6e4eaa503012f2043599ce3",
-          "size_bytes": 95052,
+          "rows": 5986,
+          "sha256": "20cc548b82dc3da75849d3f644e4daac0222f1a365d6c6d241657abb023730e1",
+          "size_bytes": 125732,
           "valid": true
         }
       },
-      "last_full_audit_at": "2026-12-24T12:08:46Z",
-      "last_poll": "2026-12-23T12:15:06+03:30",
-      "last_publish": "2026-12-23T12:12:16+03:30",
-      "last_successful_sync_at": "2026-12-25T11:48:46Z",
-      "last_sync_attempt_at": "2026-12-23T12:15:15+03:30",
-      "last_sync_duration_seconds": 120.39,
-      "last_sync_error": "GitHub HTTP 422 for PATCH git/refs/heads/main: Update is not a fast forward",
+      "last_data_repair": {
+        "conflicting_files": 79,
+        "conflicting_rows": 7598,
+        "conflicting_timestamps": 3799,
+        "duration_seconds": 51.87,
+        "error": null,
+        "future_files": 0,
+        "future_rows": 0,
+        "ok": true,
+        "quarantined": 0,
+        "repaired": 0,
+        "scanned": 288,
+        "unrecoverable_count": 0
+      },
+      "last_data_sync_complete": true,
+      "last_full_audit_at": null,
+      "last_poll": "2026-12-23T20:02:44+03:30",
+      "last_publish": "2026-12-23T20:01:23+03:30",
+      "last_snapshot_published_at": "2026-12-23T16:32:55Z",
+      "last_successful_sync_at": "2026-12-23T16:32:55Z",
+      "last_sync_attempt_at": "2026-12-23T16:32:45Z",
+      "last_sync_duration_seconds": 1043.64,
+      "last_sync_error": null,
       "last_sync_result": {
         "baseline_reconciled": 0,
         "commit_sha": "",
-        "completed_at": "2026-12-23T12:12:16+03:30",
+        "completed_at": "2026-12-23T20:01:23+03:30",
         "downloaded": 0,
-        "full_audit": false,
+        "full_audit": true,
         "merged": 3,
+        "missing_required_files": [],
+        "partial": false,
+        "post_recovery_status_sync_error": null,
         "published_paths": [],
         "recovered": 0,
+        "snapshot_published": false,
         "uploaded": 3,
         "verified_required_files": []
       },
+      "missing_required_files": [],
       "poll_interval_seconds": 10,
-      "publish_attempt_at": "2026-12-23T12:15:15+03:30",
+      "publish_attempt_at": "2026-12-23T16:32:55Z",
       "publish_interval_seconds": 300,
-      "publish_ok": false,
-      "snapshot_created_at": "2026-12-23T12:15:15+03:30",
-      "sync_in_progress": true,
-      "uptime_seconds": 3020
+      "publish_ok": true,
+      "snapshot_created_at": "2026-12-23T16:32:55Z",
+      "sync_in_progress": false,
+      "uptime_seconds": 11121
     },
     "thresholds": {
       "temperature_alert_c": 35
