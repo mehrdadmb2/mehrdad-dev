@@ -25,6 +25,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check script.js
+          node --check experience.js
           node --check live-hub.js
           node --check analytics.js
           node --check scripts/update-live-data.mjs
@@ -46,6 +47,9 @@ jobs:
         run: |
           test -s og-image.jpg
           test -s assets/hero-tech.webp
+          test -s assets/topography.svg
+          test -s experience.css
+          test -s experience.js
           test -s assets/brand-mark.png
           test -s icon-192.png
           test -s icon-512.png
