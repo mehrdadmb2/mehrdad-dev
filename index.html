@@ -82,6 +82,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Noto+Serif+JP:wght@400;700&family=Orbitron:wght@400;500;600;700;800&family=Share+Tech+Mono&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261214b">
   <link rel="stylesheet" href="live-hub.css">
+  <link rel="stylesheet" href="experience.css?v=20261225a">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
 </head>
   
@@ -101,6 +102,7 @@
       <div class="loader-name font-tech">MEHRDAD.DEV</div>
       <div class="loader-status" id="loader-status">Connecting to the matrix...</div>
       <div class="loader-progress"><span id="loader-progress-bar"></span></div>
+      <div class="loader-lattice" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
   </div>
 
@@ -169,7 +171,7 @@
           </div>
           <h3 class="font-tech">Hi, I'm</h3>
           <h1><span class="font-tech">Mehrdad Behrouzi</span></h1>
-          <h2 class="english-title font-tech">Computer Engineer &amp; IoT Developer</h2>
+          <h2 class="english-title font-tech" data-scrambled-text>Computer Engineer &amp; IoT Developer</h2>
           <h2 class="typing-wrapper"><span class="typing"></span></h2>
           <p>I build practical systems at the intersection of software, embedded hardware, networking, automation and visual design.</p>
           <div class="hero-buttons">
@@ -185,7 +187,7 @@
         </div>
 
         <div class="hero-right reveal">
-          <div class="hero-tech-art" aria-hidden="true"><img src="assets/hero-tech.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"><span class="hero-orbit hero-orbit-a"></span><span class="hero-orbit hero-orbit-b"></span></div>
+          <div class="hero-tech-art" aria-hidden="true"><img src="assets/hero-tech.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"><img class="hero-topography" src="assets/topography.svg" alt="" width="1200" height="800" decoding="async"><canvas id="hero-neon-glyphs" class="hero-neon-glyphs"></canvas><span class="hero-orbit hero-orbit-a"></span><span class="hero-orbit hero-orbit-b"></span></div>
           <div class="glass-card stats-card tilt-card">
             <div class="circle"></div><div class="circle2"></div>
             <div class="status-row"><h2 class="font-tech">System Status</h2><span class="live-chip"><span></span> ONLINE</span></div>
@@ -355,7 +357,7 @@
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="magnet-lines-section">
       <div class="skills-section-intro"><div><span class="section-kicker"><span></span> CAPABILITY MATRIX // 006</span><h2 class="section-title font-tech">Technical Skills</h2><p>Hardware, software, networks and connected systems — designed to work together.</p></div><img src="assets/icons/embedded-chip.svg" alt="" loading="lazy"></div>
       <div class="skills-grid">
         <article class="skill-card glass-card tilt-card reveal"><img class="feature-icon-art" src="assets/icons/embedded-chip.svg" alt="" loading="lazy"><h3 class="font-tech">Embedded Systems</h3><div class="skill-top"><span>ESP32 / Arduino</span><strong>90%</strong></div><div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></article>
@@ -572,7 +574,7 @@
 
     <section id="donate">
       <div class="section-heading-row">
-        <div><h2 class="section-title font-tech section-title-inline">💎 Support Me</h2><p class="section-lead">Support the work directly through the network of your choice. Always verify the network before sending funds.</p></div>
+        <div><h2 class="section-title font-tech section-title-inline"><span class="pulse-heart" aria-hidden="true"><i class="fas fa-heart"></i></span> Support Me</h2><p class="section-lead">Support the work directly through the network of your choice. Always verify the network before sending funds.</p></div>
         <div class="security-badge"><i class="fas fa-shield-halved"></i> Verify network</div>
       </div>
       <div class="donate-grid">
@@ -593,16 +595,17 @@
         <article class="contact-card glass-card tilt-card"><i class="fab fa-github"></i><h3>GitHub</h3><a href="https://github.com/mehrdadmb2" target="_blank" rel="noopener noreferrer">mehrdadmb2</a></article>
         <article class="contact-card glass-card tilt-card"><i class="fab fa-telegram"></i><h3>Telegram</h3><a href="https://t.me/IIMehrdadII" target="_blank" rel="noopener noreferrer">@IIMehrdadII</a></article>
         <article class="contact-card glass-card tilt-card"><i class="fab fa-instagram"></i><h3>Instagram</h3><a href="https://instagram.com/_._.m._.b" target="_blank" rel="noopener noreferrer">_._.m._.b</a></article>
-        <article class="contact-card glass-card tilt-card"><i class="fas fa-phone"></i><h3>Phone</h3><a href="tel:+989031937072">+98 903 193 7072</a></article>
+        <article class="contact-card glass-card tilt-card"><i class="fas fa-phone"></i><h3>Phone</h3><a href="tel:+989031937072">+98 903 193 7072</a><span class="contact-call-chip"><i class="fas fa-phone-volume" aria-hidden="true"></i> <span>Tap to call</span><span class="call-chip-pulse" aria-hidden="true"></span></span></article>
       </div>
       <div class="glass-card contact-form reveal">
         <div class="section-kicker"><span></span> SECURE MESSAGE CHANNEL</div>
         <h3>Send a Message</h3>
         <p class="muted-copy">Messages are handled through Formspree; no custom backend is required for GitHub Pages.</p>
-        <form action="https://formspree.io/f/mlgqkwvj" method="POST">
+        <form id="contact-form" action="https://formspree.io/f/mlgqkwvj" method="POST">
           <div class="form-row"><div class="form-group"><label for="contact-name">Name</label><input id="contact-name" type="text" name="name" placeholder="Your Name" required></div><div class="form-group"><label for="contact-email">Email</label><input id="contact-email" type="email" name="email" placeholder="Your Email" required></div></div>
           <div class="form-group"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="6" placeholder="Your Message" required></textarea></div>
-          <button type="submit" class="btn magnetic"><i class="fas fa-paper-plane"></i> Send Message</button>
+          <button type="submit" id="contact-send" class="btn magnetic fold-send-button"><span class="fold-send-visual" aria-hidden="true"><i class="fas fa-paper-plane"></i></span><span class="fold-send-label">Send Message</span></button>
+          <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -985,10 +988,9 @@
   }
 
   .visitor-mini-chart{
-    height:155px;
-    min-height:155px;
-    display:grid;
-    place-items:center;
+    height:auto;
+    min-height:235px;
+    display:block;
   }
 
   .visitor-mini-chart svg{
@@ -1181,8 +1183,9 @@
     }
 
     .visitor-mini-chart{
-      height:135px;
-      min-height:135px;
+      height:auto;
+      min-height:220px;
+      display:block;
     }
   }
 </style>
@@ -1374,185 +1377,115 @@
   function renderChart(rows) {
     const data = rows
       .map((row) => ({
-        day: String(
-          row.day || ""
-        ),
-        value: Math.max(
-          0,
-          Number(
-            row.views ??
-            row.events ??
-            0
-          ) || 0
-        )
+        day: String(row.day || "").slice(0, 10),
+        value: Math.max(0, Number(row.views ?? row.events ?? 0) || 0)
       }))
-      .sort((a, b) =>
-        a.day.localeCompare(b.day)
-      );
+      .filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.day))
+      .sort((a, b) => a.day.localeCompare(b.day));
 
     if (!data.length) {
       els.chart.innerHTML =
-        '<div class="visitor-chart-empty">' +
-        "<strong>No traffic data yet</strong>" +
-        "<span>" +
-        "Once the first visitor is recorded, " +
-        "the traffic curve will appear here." +
-        "</span>" +
-        "</div>";
-
+        '<div class="visitor-chart-empty"><strong>No traffic data yet</strong>' +
+        '<span>Once the first visitor is recorded, the activity curve will appear here.</span></div>';
       return;
     }
 
     const width = 960;
-    const height = 155;
-    const left = 24;
-    const right = 14;
-    const top = 12;
-    const bottom = 26;
+    const height = 150;
+    const left = 18;
+    const right = 18;
+    const top = 14;
+    const bottom = 16;
+    const plotW = width - left - right;
+    const plotH = height - top - bottom;
+    const peak = Math.max(1, ...data.map((item) => item.value));
+    const x = (index) => data.length === 1 ? width / 2 : left + index * plotW / (data.length - 1);
+    const y = (value) => top + (1 - value / peak) * plotH;
+    const points = data.map((item, index) => `${x(index).toFixed(2)},${y(item.value).toFixed(2)}`).join(' ');
+    const area = `${points} ${x(data.length - 1)},${height - bottom} ${x(0)},${height - bottom}`;
+    const labels = [...new Set([0, Math.floor((data.length - 1) / 2), data.length - 1])];
+    const grid = [0, 1, 2, 3].map((i) => {
+      const yy = top + i * plotH / 3;
+      return `<line class="activity-ribbon__guide" x1="${left}" x2="${width - right}" y1="${yy}" y2="${yy}"/>`;
+    }).join('');
+    const tickLabels = labels.map((index) => {
+      const label = data[index].day.slice(5);
+      return `<text class="activity-ribbon__tick" x="${x(index)}" y="${height - 1}" text-anchor="middle">${label}</text>`;
+    }).join('');
+    const selectedIndex = data.length - 1;
+    const selected = data[selectedIndex];
+    const initialPrevious = data[selectedIndex - 1];
+    const initialDelta = initialPrevious && initialPrevious.value > 0 ? ((selected.value - initialPrevious.value) / initialPrevious.value) * 100 : null;
+    const initialDeltaLabel = initialDelta === null ? 'Latest sample' : `${initialDelta >= 0 ? '+' : ''}${initialDelta.toFixed(1)}% vs previous day`;
+    const initialX = x(selectedIndex) / width * 100;
+    const initialY = y(selected.value) / height * 100;
 
-    const plotW =
-      width - left - right;
+    els.chart.innerHTML = `
+      <div class="activity-ribbon-shell" data-count="${data.length}">
+        <div class="activity-ribbon-readout">
+          <div><span class="activity-ribbon-current-label">Selected day</span><strong class="activity-ribbon-current-value">${number(selected.value)}</strong><span class="activity-ribbon-unit">views</span></div>
+          <div class="activity-ribbon-readout-meta"><strong class="activity-ribbon-current-day">${selected.day}</strong><span class="activity-ribbon-delta" data-up="${initialDelta === null ? '' : String(initialDelta >= 0)}">${initialDeltaLabel}</span></div>
+        </div>
+        <div class="activity-ribbon-plot" role="slider" tabindex="0" aria-label="Daily page views" aria-valuemin="0" aria-valuemax="${data.length - 1}" aria-valuenow="${selectedIndex}" aria-valuetext="${selected.day}, ${number(selected.value)} views" style="--ac-x:${initialX}%;--ac-y:${initialY}%">
+          <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="activityRibbonFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#46d9ef" stop-opacity=".34"/><stop offset="100%" stop-color="#46d9ef" stop-opacity=".015"/></linearGradient></defs>
+            ${grid}
+            <polygon class="activity-ribbon-area" points="${area}"/>
+            <polyline class="activity-ribbon-base-line" points="${points}"/>
+            <polyline class="activity-ribbon-active-line" points="${points}"/>
+            ${tickLabels}
+          </svg>
+          <span class="activity-ribbon-hairline" aria-hidden="true"></span><span class="activity-ribbon-point" aria-hidden="true"></span>
+        </div>
+        <div class="activity-ribbon-foot"><span>EARLIEST</span><span>${data.length} daily samples · Live analytics data</span><span>LATEST</span></div>
+      </div>`;
 
-    const plotH =
-      height - top - bottom;
+    const plot = els.chart.querySelector('.activity-ribbon-plot');
+    const valueNode = els.chart.querySelector('.activity-ribbon-current-value');
+    const dayNode = els.chart.querySelector('.activity-ribbon-current-day');
+    const deltaNode = els.chart.querySelector('.activity-ribbon-delta');
+    if (!plot) return;
+    let selectedIndexLive = selectedIndex;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    const max = Math.max(
-      1,
-      ...data.map((item) =>
-        item.value
-      )
-    );
-
-    const x = (index) =>
-      data.length === 1
-        ? width / 2
-        : left +
-          index *
-            plotW /
-            (data.length - 1);
-
-    const y = (value) =>
-      top +
-      (1 - value / max) *
-        plotH;
-
-    const points = data
-      .map(
-        (item, index) =>
-          x(index) +
-          "," +
-          y(item.value)
-      )
-      .join(" ");
-
-    const area =
-      points +
-      " " +
-      x(data.length - 1) +
-      "," +
-      (height - bottom) +
-      " " +
-      x(0) +
-      "," +
-      (height - bottom);
-
-    const step = Math.max(
-      1,
-      Math.ceil(data.length / 7)
-    );
-
-    const grid =
-      [0, 1, 2, 3]
-        .map((index) => {
-          const yy =
-            top +
-            (index * plotH) / 3;
-
-          return (
-            '<line class="visitor-chart-grid-line" ' +
-            'x1="' + left + '" ' +
-            'x2="' + (width - right) + '" ' +
-            'y1="' + yy + '" ' +
-            'y2="' + yy + '"/>'
-          );
-        })
-        .join("");
-
-    const labels = data
-      .map((item, index) => {
-        if (
-          !(
-            index % step === 0 ||
-            index === data.length - 1
-          )
-        ) {
-          return "";
-        }
-
-        const label =
-          item.day.length > 5
-            ? item.day.slice(5)
-            : item.day;
-
-        return (
-          '<text class="visitor-chart-label" ' +
-          'x="' +
-          x(index) +
-          '" y="' +
-          (height - 7) +
-          '" text-anchor="middle">' +
-          label +
-          "</text>"
-        );
-      })
-      .join("");
-
-    const dots = data
-      .map((item, index) => {
-        return (
-          '<circle class="visitor-chart-dot" ' +
-          'cx="' +
-          x(index) +
-          '" cy="' +
-          y(item.value) +
-          '" r="4">' +
-          "<title>" +
-          item.day +
-          " · " +
-          number(item.value) +
-          " views" +
-          "</title>" +
-          "</circle>"
-        );
-      })
-      .join("");
-
-    els.chart.innerHTML =
-      '<svg viewBox="0 0 ' +
-      width +
-      " " +
-      height +
-      '" preserveAspectRatio="none" ' +
-      'role="img" aria-label="Daily page views">' +
-      "<defs>" +
-      '<linearGradient id="visitorAreaGradient" ' +
-      'x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="rgba(34,211,238,.32)"/>' +
-      '<stop offset="100%" stop-color="rgba(34,211,238,0)"/>' +
-      "</linearGradient>" +
-      "</defs>" +
-      grid +
-      '<polygon class="visitor-chart-area" points="' +
-      area +
-      '"/>' +
-      '<polyline class="visitor-chart-line" points="' +
-      points +
-      '"/>' +
-      dots +
-      labels +
-      "</svg>";
+    const choose = (rawIndex) => {
+      const index = Math.max(0, Math.min(data.length - 1, Math.round(rawIndex)));
+      if (index === selectedIndexLive) return;
+      const item = data[index];
+      const previous = data[index - 1];
+      const delta = previous && previous.value > 0 ? ((item.value - previous.value) / previous.value) * 100 : null;
+      selectedIndexLive = index;
+      plot.style.setProperty('--ac-x', `${x(index) / width * 100}%`);
+      plot.style.setProperty('--ac-y', `${y(item.value) / height * 100}%`);
+      plot.setAttribute('aria-valuenow', String(index));
+      plot.setAttribute('aria-valuetext', `${item.day}, ${number(item.value)} views`);
+      valueNode.textContent = number(item.value);
+      dayNode.textContent = item.day;
+      deltaNode.textContent = delta === null ? (index === data.length - 1 ? 'Latest sample' : 'No previous sample') : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}% vs previous day`;
+      deltaNode.dataset.up = delta === null ? '' : String(delta >= 0);
+      if (!reduced) {
+        valueNode.animate?.([{ opacity: .5, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
+      }
+    };
+    const pointFromEvent = (event) => {
+      const rect = plot.getBoundingClientRect();
+      if (data.length > 1 && rect.width > 0) choose(((event.clientX - rect.left) / rect.width) * (data.length - 1));
+    };
+    plot.addEventListener('keydown', (event) => {
+      const page = Math.max(1, Math.floor(data.length / 10));
+      const keys = { ArrowLeft: selectedIndexLive - 1, ArrowDown: selectedIndexLive - 1, ArrowRight: selectedIndexLive + 1, ArrowUp: selectedIndexLive + 1, Home: 0, End: data.length - 1, PageDown: selectedIndexLive - page, PageUp: selectedIndexLive + page };
+      if (Object.prototype.hasOwnProperty.call(keys, event.key)) { event.preventDefault(); choose(keys[event.key]); }
+    });
+    plot.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      plot.setPointerCapture?.(event.pointerId);
+      plot.focus({ preventScroll: true });
+      pointFromEvent(event);
+    });
+    plot.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'mouse' || plot.hasPointerCapture?.(event.pointerId)) pointFromEvent(event);
+    });
   }
-
   function render(data, fromCache) {
     const normalized =
       normalize(data);
@@ -1579,29 +1512,23 @@
         "all available time";
     }
 
-    els.views.textContent =
-      number(
-        totals.views ??
-        totals.pageviews
-      );
+    const setMetric = (element, value) => {
+      const numeric = Math.max(0, Math.round(Number(value) || 0));
+      if (window.MDExperience?.animateCounter) window.MDExperience.animateCounter(element, numeric);
+      else element.textContent = number(numeric);
+    };
+
+    setMetric(els.views, totals.views ?? totals.pageviews);
+
 
     els.viewsNote.textContent =
       rangeLabel;
 
-    els.visitors.textContent =
-      number(
-        totals.uniqueVisitors
-      );
+    setMetric(els.visitors, totals.uniqueVisitors);
 
-    els.sessions.textContent =
-      number(
-        totals.sessions
-      );
+    setMetric(els.sessions, totals.sessions);
 
-    els.events.textContent =
-      number(
-        totals.events
-      );
+    setMetric(els.events, totals.events);
 
     els.duration.textContent =
       duration(
@@ -1801,7 +1728,7 @@
     <div class="command-modal glass-card" role="dialog" aria-modal="true" aria-labelledby="palette-title">
       <div class="command-header"><div><span class="section-kicker"><span></span> COMMAND // MENU</span><h2 id="palette-title" class="font-tech">Navigate</h2></div><button id="close-palette" class="icon-btn" type="button"><i class="fas fa-xmark"></i></button></div>
       <label class="search-box command-search"><i class="fas fa-terminal"></i><input id="palette-search" type="search" placeholder="Jump to a section…" autocomplete="off"></label>
-      <div class="command-list" id="command-list"></div>
+      <div class="command-menu-caption"><span>QUICK NAVIGATION</span><span>Choose a destination</span></div><div class="command-list branched-menu" id="command-list" aria-label="Portfolio sections"></div>
       <div class="command-hint"><kbd>Esc</kbd> close <kbd>Enter</kbd> open</div>
     </div>
   </div>
@@ -1809,7 +1736,8 @@
   <!-- Optional visual particle engine; script.js safely degrades if unavailable -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <!-- Leaflet is loaded only when the Journey map section is opened -->
-  <script defer src="script.js?v=20261214b"></script>
+  <script defer src="script.js?v=20261225a"></script>
+  <script defer src="experience.js?v=20261225a"></script>
   <script defer src="live-hub.js"></script>
 </body>
 </html>

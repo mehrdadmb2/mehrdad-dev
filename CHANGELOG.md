@@ -1,3 +1,18 @@
+
+## [2026-12-25] — Interactive React Bits-inspired experience upgrade
+
+### Added
+- Native JavaScript experience layer with Magic Bento-style spotlight cards, neon glyph hero, scrambled headline, animated counters and responsive Activity Ribbon-style visitor graph.
+- Grouped, searchable and keyboard-navigable command palette.
+- Formspree-backed FoldSend-style pending/success/error/retry feedback.
+- Lightweight topographic SVG asset and reduced-motion fallbacks.
+
+### Preserved
+- Static GitHub Pages delivery, existing APIs, Live Hub, visitor analytics worker, contact endpoint, service tracker, maps, themes, notification center and project discovery.
+
+### Validation
+- Added syntax and asset checks for the experience layer to the GitHub Actions validation workflow.
+
 # Changelog
 
 ## 2026-11-15 — Live Hub integration

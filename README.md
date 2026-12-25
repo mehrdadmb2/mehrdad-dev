@@ -158,3 +158,16 @@ The browser first tries the live public sources and falls back to snapshots in `
 - `data/` — public, read-only fallback snapshots.
 
 **Privacy note:** only the public sensor status file is consumed. Do not add Wi-Fi credentials, API keys, private tokens, internal LAN addresses or device-control endpoints to these snapshots.
+
+## Interactive experience layer (December 2026)
+
+The site remains a static GitHub Pages project built with HTML, CSS and browser-native JavaScript. The new React Bits-inspired presentation layer is implemented without introducing a React build step or a runtime dependency.
+
+- **Magic Bento-style cards:** pointer-aware edge glow and soft spotlight treatment are applied to existing skill, education, project, live-site, donation, contact and service cards. Dynamically rendered GitHub cards are included automatically.
+- **Neon glyph hero + scrambled heading:** a small canvas field pauses while off-screen or when the tab is hidden; the heading keeps a screen-reader-friendly text alternative.
+- **Animated counters:** GitHub and visitor totals animate from the previous displayed value while retaining the actual values returned by their existing data sources.
+- **Activity Ribbon-style traffic chart:** the visitor graph is built from the existing GitHub Page Insights daily rows. It supports pointer scrubbing and keyboard navigation; it does not insert demo or fabricated analytics.
+- **Branched command menu:** the existing Ctrl/Cmd+K palette is grouped into collapsible destinations and supports search plus keyboard navigation.
+- **FoldSend-style contact status:** the existing Formspree endpoint is retained. The button shows pending, confirmed-success and retryable-error states; success is only shown after a successful HTTP response.
+
+Additional visuals include a lightweight topographic SVG, reduced-motion fallbacks and responsive styles. See `experience.js` and `experience.css` for the isolated enhancement layer.
